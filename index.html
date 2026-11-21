@@ -778,7 +778,13 @@ function kcAttach(v, path){
   .gal .main.is-video{cursor:pointer; background:#000; display:flex; flex-direction:column}
   .gal .main.is-video::after{content:none; display:none}
   .gal .main .video-wrap{position:relative; height:100%}
-  .gal .main.is-video .video-wrap{height:auto; flex:none}
+  /* The wrap fills the tile (flex:1), so the clip stretches to the
+     tile's full height — the height of the two stacked side stills —
+     instead of resting at its own aspect height and leaving a black
+     bar under the picture when the side column is taller (the Honda
+     Orion Transporter bug). The video's aspect-ratio still sizes the
+     tile when nothing beside it stretches the row. */
+  .gal .main.is-video .video-wrap{height:auto; flex:1 1 auto; min-height:0}
   /* The video-wrap — NOT the whole tile — is the button: the tile also
      holds the play bar, and a role="button" wrapping real <button>s
      made the bar's controls nested interactives, which browsers and
@@ -845,7 +851,13 @@ function kcAttach(v, path){
   .honda-proj .motion-meta{border:1px solid var(--line); border-radius:var(--radius); margin-top:14px}
   .gal .side.honda-side{grid-template-columns:1fr; grid-template-rows:1fr 1fr; align-content:stretch}
   .gal .side.honda-side figure{min-height:0}
-  .gal .side.honda-side figure img{aspect-ratio:auto; height:100%}
+  /* Same side-image aspect as every other gallery (16/8.6): with
+     aspect-ratio:auto the front still's natural 1.55 ratio made the
+     side column size TALLER than the animation's 16/10 slot, so the
+     tile stretched past the picture. At 16/8.6 the two stills size
+     like the other galleries — the animation defines the row height
+     and the 1fr rows above stretch the stills to meet it exactly. */
+  .gal .side.honda-side figure img{aspect-ratio:16/8.6; height:100%}
   @media (max-width:720px){
     /* Phone: the gallery stacks, the two displayed stills sit under
        the animation (the cells still open the lightbox). */
@@ -1295,6 +1307,7 @@ function kcAttach(v, path){
   .contact .phone b{color:#e8e8ea; font-weight:500}
 
   footer{padding:56px 0 64px; color:var(--muted2); font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; text-align:center; line-height:2}
+  footer .version-tally{display:block; font-size:10px; line-height:1.2; letter-spacing:.14em; text-transform:none; opacity:.65; white-space:nowrap; text-align:center; margin:0}
 
   /* Lightbox chrome NEVER pops — the top bar (counter, title, mute)
      and the bottom block (filmstrip, play bar, Previous / Close /
@@ -1837,6 +1850,7 @@ function kcAttach(v, path){
   </section>
 
   <footer>
+    <span class="version-tally">v.CXLVII</span>
     Kevin Cunningham Portfolio — Industrial / Transportation Design<br>
     Vehicles. Collectibles. Worlds.<br>
     © 2026 Kevin Cunningham. All rights reserved. All designs and artwork © Kevin Cunningham unless otherwise noted. All trademarks are the property of their respective owners.
