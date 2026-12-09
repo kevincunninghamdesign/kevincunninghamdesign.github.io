@@ -328,7 +328,7 @@ function kcAttach(v, path){
     background:var(--yellow);
     transform:scaleY(0); transform-origin:50% 50%;
     will-change:transform;
-    animation:liveDotPulse 1.6s ease-in-out infinite;
+    animation:liveDotPulse 3.2s ease-in-out infinite;
   }
   /* Family shield — BACK at Kevin's direction, as a yellow
      OUTLINE at the END of the name (after Cunningham), not
@@ -5055,26 +5055,12 @@ function kcAttach(v, path){
   });
   btn.addEventListener('pointerdown', wake, {passive:true});
 
-  /* (a) Restore on load / return — unless a #hash names a place. */
+  /* Site always opens at the top: no scroll-position restore
+     on load (Kevin's fix, Dec 9, 2026). scrollRestoration stays
+     manual so the browser does not restore either. The Bottom /
+     Back pill still tracks the spot within a visit. */
   if('scrollRestoration' in history){
     try{ history.scrollRestoration = 'manual'; }catch(err){}
-  }
-  if(spotY && !location.hash){
-    restoring = Math.min(spotY, maxY());
-    userDrove = false;
-    window.scrollTo(0, restoring);
-    /* The page's height settles as wrappers load — re-apply on the
-       next frame and on load, unless the visitor has already taken
-       over scrolling themselves. */
-    requestAnimationFrame(function(){
-      if(!userDrove) window.scrollTo(0, Math.min(spotY, maxY()));
-    });
-    window.addEventListener('load', function(){
-      if(!userDrove) window.scrollTo(0, Math.min(spotY, maxY()));
-      restoring = 0;
-      render();
-    });
-    setTimeout(function(){ restoring = 0; }, 2500);
   }
   render();
   wake();
