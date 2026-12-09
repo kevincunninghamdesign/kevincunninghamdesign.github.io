@@ -1694,7 +1694,6 @@ function kcAttach(v, path){
   <div class="hero-content">
     <p class="hero-kicker">Hiero Tech &nbsp;·&nbsp; Samsung Techwin</p>
     <h1 class="hero-title">Samsung <span>STAR UGV</span></h1>
-    <p class="hero-sub"><strong>Vehicles. Collectibles. Worlds.</strong> — led by the STAR: an autonomous ground vehicle taken from concept through to a working program.</p>
     <div class="hero-meta">
       <span>Role <b>VP of Design, Hiero Tech</b></span>
       <span>Hero <b>4 projects, rotating</b></span>
@@ -2339,7 +2338,7 @@ function kcAttach(v, path){
     var d = HERO_PROJECTS[p];
     heroKicker.innerHTML = d.kicker;
     heroTitle.innerHTML = d.title;
-    heroSub.innerHTML = d.sub;
+    if(heroSub) heroSub.innerHTML = d.sub;
     heroMeta.innerHTML = d.meta;
     restartTitleZoom();
   }
