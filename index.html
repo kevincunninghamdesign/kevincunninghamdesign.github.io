@@ -6,9 +6,13 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <link rel="preload" as="script" href="assets/star-a.jpg.js?v=2" fetchpriority="high" />
+<link rel="preload" as="script" href="assets/shield-gold.png.js?v=2" />
 <link rel="preload" as="script" href="assets/display/gunslinger-a.jpg.js?v=2" />
 <link rel="preload" as="script" href="assets/display/gunslinger-f.jpg.js?v=2" />
 <link rel="preload" as="script" href="assets/display/globe-sketch.jpg.js?v=2" />
+<link rel="preload" as="script" href="assets/display/crusher-a.jpg.js?v=2" />
+<link rel="preload" as="script" href="assets/display/crusher-c.jpg.js?v=2" />
+<link rel="preload" as="script" href="assets/display/crusher-d.jpg.js?v=2" />
 <title>Kevin Cunningham — Industrial Designer | Vehicle &amp; Toy Design — Los Angeles</title>
 <meta name="description" content="Industrial designer Kevin Cunningham in Los Angeles — industrial, product &amp; transportation design for vehicles and toys. Honda R&amp;D, Hasbro, Lanard Toys." />
 <meta name="robots" content="index, follow" />
@@ -53,7 +57,7 @@
    lazy order the page always used) and hand the element a blob URL built from
    the inline data. No binary asset is ever requested directly, so the page
    renders identically when only text files are hosted. ---------- */
-window.KC = { reg:{}, pending:{}, blobCache:{}, FILES:{"assets/bomber-a.jpg":"assets/bomber-a.jpg.js","assets/bomber-b.jpg":"assets/bomber-b.jpg.js","assets/bomber-c.jpg":"assets/bomber-c.jpg.js","assets/bomber-d.jpg":"assets/bomber-d.jpg.js","assets/bomber-e.jpg":"assets/bomber-e.jpg.js","assets/bomber-f.jpg":"assets/bomber-f.jpg.js","assets/cat-still-b.jpg":"assets/cat-still-b.jpg.js","assets/cat-ugv-new-poster.jpg":"assets/cat-ugv-new-poster.jpg.js","assets/cat-ugv-poster.jpg":"assets/cat-ugv-poster.jpg.js","assets/cat-ugv.mp4":"assets/cat-ugv.mp4.js","assets/crusher-a.jpg":"assets/crusher-a.jpg.js","assets/crusher-b.jpg":"assets/crusher-b.jpg.js","assets/demon.jpg":"assets/demon.jpg.js","assets/display/bomber-a.jpg":"assets/display/bomber-a.jpg.js","assets/display/bomber-b.jpg":"assets/display/bomber-b.jpg.js","assets/display/bomber-c.jpg":"assets/display/bomber-c.jpg.js","assets/display/bomber-d.jpg":"assets/display/bomber-d.jpg.js","assets/display/bomber-e.jpg":"assets/display/bomber-e.jpg.js","assets/display/bomber-f.jpg":"assets/display/bomber-f.jpg.js","assets/display/cat-still-b.jpg":"assets/display/cat-still-b.jpg.js","assets/display/cat-ugv-new-poster.jpg":"assets/display/cat-ugv-new-poster.jpg.js","assets/display/cat-ugv-poster.jpg":"assets/display/cat-ugv-poster.jpg.js","assets/display/crusher-a.jpg":"assets/display/crusher-a.jpg.js","assets/display/crusher-b.jpg":"assets/display/crusher-b.jpg.js","assets/display/gunslinger-a.jpg":"assets/display/gunslinger-a.jpg.js","assets/display/gunslinger-b.jpg":"assets/display/gunslinger-b.jpg.js","assets/display/gunslinger-c.jpg":"assets/display/gunslinger-c.jpg.js","assets/display/gunslinger-d.jpg":"assets/display/gunslinger-d.jpg.js","assets/display/gunslinger-e.jpg":"assets/display/gunslinger-e.jpg.js","assets/display/gunslinger-f.jpg":"assets/display/gunslinger-f.jpg.js","assets/display/gunslinger-snow-poster.jpg":"assets/display/gunslinger-snow-poster.jpg.js","assets/display/honda-desert-front-4k.jpg":"assets/display/honda-desert-front-4k.jpg.js","assets/display/honda-salt-flat-side-4k.jpg":"assets/display/honda-salt-flat-side-4k.jpg.js","assets/display/honda-salt-flat-side.jpg":"assets/display/honda-salt-flat-side.jpg.js","assets/display/honda-shot6-rear-day-4k.jpg":"assets/display/honda-shot6-rear-day-4k.jpg.js","assets/display/honda-shot6-rear-night-4k.jpg":"assets/display/honda-shot6-rear-night-4k.jpg.js","assets/display/honda-transporter-poster.jpg":"assets/display/honda-transporter-poster.jpg.js","assets/display/m577-a.jpg":"assets/display/m577-a.jpg.js","assets/display/m577-b.jpg":"assets/display/m577-b.jpg.js","assets/display/m577-c.jpg":"assets/display/m577-c.jpg.js","assets/display/m577-d.jpg":"assets/display/m577-d.jpg.js","assets/display/m577-e.jpg":"assets/display/m577-e.jpg.js","assets/display/orion.jpg":"assets/display/orion.jpg.js","assets/display/spar-a.jpg":"assets/display/spar-a.jpg.js","assets/display/spar-b.jpg":"assets/display/spar-b.jpg.js","assets/display/spar-c.jpg":"assets/display/spar-c.jpg.js","assets/display/spar-d.jpg":"assets/display/spar-d.jpg.js","assets/display/spar-e.jpg":"assets/display/spar-e.jpg.js","assets/display/spar-f.jpg":"assets/display/spar-f.jpg.js","assets/display/star-2.jpg":"assets/display/star-2.jpg.js","assets/display/star-3.jpg":"assets/display/star-3.jpg.js","assets/display/star-4.jpg":"assets/display/star-4.jpg.js","assets/display/star-5.jpg":"assets/display/star-5.jpg.js","assets/display/star-6.jpg":"assets/display/star-6.jpg.js","assets/display/star-7.jpg":"assets/display/star-7.jpg.js","assets/display/star-8.jpg":"assets/display/star-8.jpg.js","assets/display/star-b.jpg":"assets/display/star-b.jpg.js","assets/display/star-c.jpg":"assets/display/star-c.jpg.js","assets/display/star-side-new.jpg":"assets/display/star-side-new.jpg.js","assets/display/workflows.jpg":"assets/display/workflows.jpg.js","assets/gunslinger-a.jpg":"assets/gunslinger-a.jpg.js","assets/gunslinger-b.jpg":"assets/gunslinger-b.jpg.js","assets/gunslinger-c.jpg":"assets/gunslinger-c.jpg.js","assets/gunslinger-d.jpg":"assets/gunslinger-d.jpg.js","assets/gunslinger-e.jpg":"assets/gunslinger-e.jpg.js","assets/gunslinger-f.jpg":"assets/gunslinger-f.jpg.js","assets/gunslinger-snow-poster.jpg":"assets/gunslinger-snow-poster.jpg.js","assets/gunslinger-snow.mp4":"assets/gunslinger-snow.mp4.js","assets/honda-desert-front-4k.jpg":"assets/honda-desert-front-4k.jpg.js","assets/honda-desert-front-display.jpg":"assets/honda-desert-front-display.jpg.js","assets/honda-salt-flat-front-4k.jpg":"assets/honda-salt-flat-front-4k.jpg.js","assets/honda-salt-flat-front-display.jpg":"assets/honda-salt-flat-front-display.jpg.js","assets/honda-salt-flat-front.jpg":"assets/honda-salt-flat-front.jpg.js","assets/honda-salt-flat-side-4k.jpg":"assets/honda-salt-flat-side-4k.jpg.js","assets/honda-salt-flat-side.jpg":"assets/honda-salt-flat-side.jpg.js","assets/honda-shot6-rear-day-4k.jpg":"assets/honda-shot6-rear-day-4k.jpg.js","assets/honda-shot6-rear-day-display.jpg":"assets/honda-shot6-rear-day-display.jpg.js","assets/honda-shot6-rear-night-4k.jpg":"assets/honda-shot6-rear-night-4k.jpg.js","assets/honda-transporter-poster.jpg":"assets/honda-transporter-poster.jpg.js","assets/honda-transporter.mp4":"assets/honda-transporter.mp4.js","assets/logos/activision.png":"assets/logos/activision.png.js","assets/logos/boeing.png":"assets/logos/boeing.png.js","assets/logos/digitaldomain.png":"assets/logos/digitaldomain.png.js","assets/logos/ea.png":"assets/logos/ea.png.js","assets/logos/generalmotors.png":"assets/logos/generalmotors.png.js","assets/logos/hasbro.png":"assets/logos/hasbro.png.js","assets/logos/honda.png":"assets/logos/honda.png.js","assets/logos/imagineering.png":"assets/logos/imagineering.png.js","assets/logos/imaginefx.png":"assets/logos/imaginefx.png.js","assets/logos/jeep.png":"assets/logos/jeep.png.js","assets/logos/lexus.png":"assets/logos/lexus.png.js","assets/logos/mcdonalds.png":"assets/logos/mcdonalds.png.js","assets/logos/nissan.png":"assets/logos/nissan.png.js","assets/logos/popmech.png":"assets/logos/popmech.png.js","assets/logos/samsung.png":"assets/logos/samsung.png.js","assets/logos/teague.png":"assets/logos/teague.png.js","assets/logos/virgin.png":"assets/logos/virgin.png.js","assets/m577-a.jpg":"assets/m577-a.jpg.js","assets/m577-b.jpg":"assets/m577-b.jpg.js","assets/m577-c.jpg":"assets/m577-c.jpg.js","assets/m577-d.jpg":"assets/m577-d.jpg.js","assets/m577-e.jpg":"assets/m577-e.jpg.js","assets/mercury.jpg":"assets/mercury.jpg.js","assets/orion.jpg":"assets/orion.jpg.js","assets/spar-a.jpg":"assets/spar-a.jpg.js","assets/spar-b.jpg":"assets/spar-b.jpg.js","assets/spar-c.jpg":"assets/spar-c.jpg.js","assets/spar-d.jpg":"assets/spar-d.jpg.js","assets/spar-e.jpg":"assets/spar-e.jpg.js","assets/spar-f.jpg":"assets/spar-f.jpg.js","assets/star-1.jpg":"assets/star-1.jpg.js","assets/star-2.jpg":"assets/star-2.jpg.js","assets/star-3.jpg":"assets/star-3.jpg.js","assets/star-4.jpg":"assets/star-4.jpg.js","assets/star-5.jpg":"assets/star-5.jpg.js","assets/star-6.jpg":"assets/star-6.jpg.js","assets/star-7.jpg":"assets/star-7.jpg.js","assets/star-8.jpg":"assets/star-8.jpg.js","assets/star-9.jpg":"assets/star-9.jpg.js","assets/star-10.jpg":"assets/star-10.jpg.js","assets/star-a.jpg":"assets/star-a.jpg.js","assets/star-b.jpg":"assets/star-b.jpg.js","assets/star-c.jpg":"assets/star-c.jpg.js","assets/star-side-new.jpg":"assets/star-side-new.jpg.js","assets/workflows.jpg":"assets/workflows.jpg.js","assets/workflows-bike.mp4":"assets/workflows-bike.mp4.js","assets/workflows-bike-poster.jpg":"assets/workflows-bike-poster.jpg.js","assets/display/workflows-bike-poster.jpg":"assets/display/workflows-bike-poster.jpg.js","assets/interceptor-studio.mp4":"assets/interceptor-studio.mp4.js","assets/interceptor-studio-poster.jpg":"assets/interceptor-studio-poster.jpg.js","assets/display/interceptor-studio-poster.jpg":"assets/display/interceptor-studio-poster.jpg.js","assets/kachunk-timelapse.mp4":"assets/kachunk-timelapse.mp4.js","assets/kachunk-timelapse-poster.jpg":"assets/kachunk-timelapse-poster.jpg.js","assets/display/kachunk-timelapse-poster.jpg":"assets/display/kachunk-timelapse-poster.jpg.js","assets/kachunk-stage-sketch.jpg":"assets/kachunk-stage-sketch.jpg.js","assets/display/kachunk-stage-sketch.jpg":"assets/display/kachunk-stage-sketch.jpg.js","assets/kachunk-stage-paint.jpg":"assets/kachunk-stage-paint.jpg.js","assets/display/kachunk-stage-paint.jpg":"assets/display/kachunk-stage-paint.jpg.js","assets/blundr-bus-timelapse.mp4":"assets/blundr-bus-timelapse.mp4.js","assets/blundr-bus-poster.jpg":"assets/blundr-bus-poster.jpg.js","assets/display/blundr-bus-poster.jpg":"assets/display/blundr-bus-poster.jpg.js","assets/hubless-bike-timelapse.mp4":"assets/hubless-bike-timelapse.mp4.js","assets/hubless-bike-poster.jpg":"assets/hubless-bike-poster.jpg.js","assets/display/hubless-bike-poster.jpg":"assets/display/hubless-bike-poster.jpg.js","assets/globe-sketch.jpg":"assets/globe-sketch.jpg.js","assets/display/globe-sketch.jpg":"assets/display/globe-sketch.jpg.js"} };
+window.KC = { reg:{}, pending:{}, blobCache:{}, FILES:{"assets/bomber-a.jpg":"assets/bomber-a.jpg.js","assets/bomber-b.jpg":"assets/bomber-b.jpg.js","assets/bomber-c.jpg":"assets/bomber-c.jpg.js","assets/bomber-d.jpg":"assets/bomber-d.jpg.js","assets/bomber-e.jpg":"assets/bomber-e.jpg.js","assets/bomber-f.jpg":"assets/bomber-f.jpg.js","assets/cat-still-b.jpg":"assets/cat-still-b.jpg.js","assets/cat-ugv-new-poster.jpg":"assets/cat-ugv-new-poster.jpg.js","assets/cat-ugv-poster.jpg":"assets/cat-ugv-poster.jpg.js","assets/cat-ugv.mp4":"assets/cat-ugv.mp4.js","assets/crusher-a.jpg":"assets/crusher-a.jpg.js","assets/crusher-b.jpg":"assets/crusher-b.jpg.js","assets/crusher-c.jpg":"assets/crusher-c.jpg.js","assets/crusher-d.jpg":"assets/crusher-d.jpg.js","assets/demon.jpg":"assets/demon.jpg.js","assets/display/bomber-a.jpg":"assets/display/bomber-a.jpg.js","assets/display/bomber-b.jpg":"assets/display/bomber-b.jpg.js","assets/display/bomber-c.jpg":"assets/display/bomber-c.jpg.js","assets/display/bomber-d.jpg":"assets/display/bomber-d.jpg.js","assets/display/bomber-e.jpg":"assets/display/bomber-e.jpg.js","assets/display/bomber-f.jpg":"assets/display/bomber-f.jpg.js","assets/display/cat-still-b.jpg":"assets/display/cat-still-b.jpg.js","assets/display/cat-ugv-new-poster.jpg":"assets/display/cat-ugv-new-poster.jpg.js","assets/display/cat-ugv-poster.jpg":"assets/display/cat-ugv-poster.jpg.js","assets/display/crusher-a.jpg":"assets/display/crusher-a.jpg.js","assets/display/crusher-b.jpg":"assets/display/crusher-b.jpg.js","assets/display/crusher-c.jpg":"assets/display/crusher-c.jpg.js","assets/display/crusher-d.jpg":"assets/display/crusher-d.jpg.js","assets/display/gunslinger-a.jpg":"assets/display/gunslinger-a.jpg.js","assets/display/gunslinger-b.jpg":"assets/display/gunslinger-b.jpg.js","assets/display/gunslinger-c.jpg":"assets/display/gunslinger-c.jpg.js","assets/display/gunslinger-d.jpg":"assets/display/gunslinger-d.jpg.js","assets/display/gunslinger-e.jpg":"assets/display/gunslinger-e.jpg.js","assets/display/gunslinger-f.jpg":"assets/display/gunslinger-f.jpg.js","assets/display/gunslinger-snow-poster.jpg":"assets/display/gunslinger-snow-poster.jpg.js","assets/display/honda-desert-front-4k.jpg":"assets/display/honda-desert-front-4k.jpg.js","assets/display/honda-salt-flat-side-4k.jpg":"assets/display/honda-salt-flat-side-4k.jpg.js","assets/display/honda-salt-flat-side.jpg":"assets/display/honda-salt-flat-side.jpg.js","assets/display/honda-shot6-rear-day-4k.jpg":"assets/display/honda-shot6-rear-day-4k.jpg.js","assets/display/honda-shot6-rear-night-4k.jpg":"assets/display/honda-shot6-rear-night-4k.jpg.js","assets/display/honda-transporter-poster.jpg":"assets/display/honda-transporter-poster.jpg.js","assets/display/m577-a.jpg":"assets/display/m577-a.jpg.js","assets/display/m577-b.jpg":"assets/display/m577-b.jpg.js","assets/display/m577-c.jpg":"assets/display/m577-c.jpg.js","assets/display/m577-d.jpg":"assets/display/m577-d.jpg.js","assets/display/m577-e.jpg":"assets/display/m577-e.jpg.js","assets/display/orion.jpg":"assets/display/orion.jpg.js","assets/display/spar-a.jpg":"assets/display/spar-a.jpg.js","assets/display/spar-b.jpg":"assets/display/spar-b.jpg.js","assets/display/spar-c.jpg":"assets/display/spar-c.jpg.js","assets/display/spar-d.jpg":"assets/display/spar-d.jpg.js","assets/display/spar-e.jpg":"assets/display/spar-e.jpg.js","assets/display/spar-f.jpg":"assets/display/spar-f.jpg.js","assets/display/star-2.jpg":"assets/display/star-2.jpg.js","assets/display/star-3.jpg":"assets/display/star-3.jpg.js","assets/display/star-4.jpg":"assets/display/star-4.jpg.js","assets/display/star-5.jpg":"assets/display/star-5.jpg.js","assets/display/star-6.jpg":"assets/display/star-6.jpg.js","assets/display/star-7.jpg":"assets/display/star-7.jpg.js","assets/display/star-8.jpg":"assets/display/star-8.jpg.js","assets/display/star-9.jpg":"assets/display/star-9.jpg.js","assets/display/star-10.jpg":"assets/display/star-10.jpg.js","assets/display/star-b.jpg":"assets/display/star-b.jpg.js","assets/display/star-c.jpg":"assets/display/star-c.jpg.js","assets/display/star-side-new.jpg":"assets/display/star-side-new.jpg.js","assets/display/workflows.jpg":"assets/display/workflows.jpg.js","assets/gunslinger-a.jpg":"assets/gunslinger-a.jpg.js","assets/gunslinger-b.jpg":"assets/gunslinger-b.jpg.js","assets/gunslinger-c.jpg":"assets/gunslinger-c.jpg.js","assets/gunslinger-d.jpg":"assets/gunslinger-d.jpg.js","assets/gunslinger-e.jpg":"assets/gunslinger-e.jpg.js","assets/gunslinger-f.jpg":"assets/gunslinger-f.jpg.js","assets/gunslinger-snow-poster.jpg":"assets/gunslinger-snow-poster.jpg.js","assets/gunslinger-snow.mp4":"assets/gunslinger-snow.mp4.js","assets/honda-desert-front-4k.jpg":"assets/honda-desert-front-4k.jpg.js","assets/honda-desert-front-display.jpg":"assets/honda-desert-front-display.jpg.js","assets/honda-salt-flat-front-4k.jpg":"assets/honda-salt-flat-front-4k.jpg.js","assets/honda-salt-flat-front-display.jpg":"assets/honda-salt-flat-front-display.jpg.js","assets/honda-salt-flat-front.jpg":"assets/honda-salt-flat-front.jpg.js","assets/honda-salt-flat-side-4k.jpg":"assets/honda-salt-flat-side-4k.jpg.js","assets/honda-salt-flat-side.jpg":"assets/honda-salt-flat-side.jpg.js","assets/honda-shot6-rear-day-4k.jpg":"assets/honda-shot6-rear-day-4k.jpg.js","assets/honda-shot6-rear-day-display.jpg":"assets/honda-shot6-rear-day-display.jpg.js","assets/honda-shot6-rear-night-4k.jpg":"assets/honda-shot6-rear-night-4k.jpg.js","assets/honda-transporter-poster.jpg":"assets/honda-transporter-poster.jpg.js","assets/honda-transporter.mp4":"assets/honda-transporter.mp4.js","assets/logos/activision.png":"assets/logos/activision.png.js","assets/logos/boeing.png":"assets/logos/boeing.png.js","assets/logos/digitaldomain.png":"assets/logos/digitaldomain.png.js","assets/logos/ea.png":"assets/logos/ea.png.js","assets/logos/generalmotors.png":"assets/logos/generalmotors.png.js","assets/logos/hasbro.png":"assets/logos/hasbro.png.js","assets/logos/honda.png":"assets/logos/honda.png.js","assets/logos/imagineering.png":"assets/logos/imagineering.png.js","assets/logos/imaginefx.png":"assets/logos/imaginefx.png.js","assets/logos/jeep.png":"assets/logos/jeep.png.js","assets/logos/lexus.png":"assets/logos/lexus.png.js","assets/logos/mcdonalds.png":"assets/logos/mcdonalds.png.js","assets/logos/nissan.png":"assets/logos/nissan.png.js","assets/logos/popmech.png":"assets/logos/popmech.png.js","assets/logos/samsung.png":"assets/logos/samsung.png.js","assets/logos/teague.png":"assets/logos/teague.png.js","assets/logos/virgin.png":"assets/logos/virgin.png.js","assets/m577-a.jpg":"assets/m577-a.jpg.js","assets/m577-b.jpg":"assets/m577-b.jpg.js","assets/m577-c.jpg":"assets/m577-c.jpg.js","assets/m577-d.jpg":"assets/m577-d.jpg.js","assets/m577-e.jpg":"assets/m577-e.jpg.js","assets/mercury.jpg":"assets/mercury.jpg.js","assets/orion.jpg":"assets/orion.jpg.js","assets/spar-a.jpg":"assets/spar-a.jpg.js","assets/spar-b.jpg":"assets/spar-b.jpg.js","assets/spar-c.jpg":"assets/spar-c.jpg.js","assets/spar-d.jpg":"assets/spar-d.jpg.js","assets/spar-e.jpg":"assets/spar-e.jpg.js","assets/spar-f.jpg":"assets/spar-f.jpg.js","assets/star-1.jpg":"assets/star-1.jpg.js","assets/star-2.jpg":"assets/star-2.jpg.js","assets/star-3.jpg":"assets/star-3.jpg.js","assets/star-4.jpg":"assets/star-4.jpg.js","assets/star-5.jpg":"assets/star-5.jpg.js","assets/star-6.jpg":"assets/star-6.jpg.js","assets/star-7.jpg":"assets/star-7.jpg.js","assets/star-8.jpg":"assets/star-8.jpg.js","assets/star-9.jpg":"assets/star-9.jpg.js","assets/star-10.jpg":"assets/star-10.jpg.js","assets/star-a.jpg":"assets/star-a.jpg.js","assets/star-b.jpg":"assets/star-b.jpg.js","assets/star-c.jpg":"assets/star-c.jpg.js","assets/star-side-new.jpg":"assets/star-side-new.jpg.js","assets/workflows.jpg":"assets/workflows.jpg.js","assets/workflows-bike.mp4":"assets/workflows-bike.mp4.js","assets/workflows-bike-poster.jpg":"assets/workflows-bike-poster.jpg.js","assets/display/workflows-bike-poster.jpg":"assets/display/workflows-bike-poster.jpg.js","assets/interceptor-studio.mp4":"assets/interceptor-studio.mp4.js","assets/interceptor-studio-poster.jpg":"assets/interceptor-studio-poster.jpg.js","assets/display/interceptor-studio-poster.jpg":"assets/display/interceptor-studio-poster.jpg.js","assets/kachunk-timelapse.mp4":"assets/kachunk-timelapse.mp4.js","assets/kachunk-timelapse-poster.jpg":"assets/kachunk-timelapse-poster.jpg.js","assets/display/kachunk-timelapse-poster.jpg":"assets/display/kachunk-timelapse-poster.jpg.js","assets/kachunk-stage-sketch.jpg":"assets/kachunk-stage-sketch.jpg.js","assets/display/kachunk-stage-sketch.jpg":"assets/display/kachunk-stage-sketch.jpg.js","assets/kachunk-stage-paint.jpg":"assets/kachunk-stage-paint.jpg.js","assets/display/kachunk-stage-paint.jpg":"assets/display/kachunk-stage-paint.jpg.js","assets/blundr-bus-timelapse.mp4":"assets/blundr-bus-timelapse.mp4.js","assets/blundr-bus-poster.jpg":"assets/blundr-bus-poster.jpg.js","assets/display/blundr-bus-poster.jpg":"assets/display/blundr-bus-poster.jpg.js","assets/hubless-bike-timelapse.mp4":"assets/hubless-bike-timelapse.mp4.js","assets/hubless-bike-poster.jpg":"assets/hubless-bike-poster.jpg.js","assets/display/hubless-bike-poster.jpg":"assets/display/hubless-bike-poster.jpg.js","assets/globe-sketch.jpg":"assets/globe-sketch.jpg.js","assets/display/globe-sketch.jpg":"assets/display/globe-sketch.jpg.js","assets/shield-gold.png":"assets/shield-gold.png.js"} };
 function kcLoad(path){
   if(!path) return Promise.resolve(null);
   if(window.KC.reg[path]) return Promise.resolve(window.KC.reg[path]);
@@ -320,7 +324,7 @@ function kcAttach(v, path){
      a little low, its top lined up with the top of the words. */
   .namediv{
     display:inline-block; width:0; height:.86em; margin:0 .15em 0 .01em;
-    vertical-align:-.055em; opacity:0; visibility:hidden;
+    vertical-align:calc(-.055em - 1px); opacity:0; visibility:hidden;
     will-change:opacity, width, margin;
   }
   .namediv i{
@@ -341,12 +345,13 @@ function kcAttach(v, path){
      vertically on the LETTERING — cap center sits 0.375em above
      the baseline, the shield's half-height is 0.72em, so
      vertical-align is 0.375 − 0.72 = −0.345em — then nudged
-     DOWN 1px net and LEFT 5px (translate(-5px, 1px): the
+     UP 1px net and LEFT 1px (translate(-1px, -1px): the
      original ~1px down fix, plus one more, plus two more down
      = 4px down, then ~3px LEFT toward the M and 1px back UP,
      then 2px further LEFT at Kevin's direction, then pushed
-     UP 2px at Kevin's direction, for a net
-     1px down / 5px left from the original centered spot).
+     UP 2px at Kevin's direction, then moved RIGHT 4px and
+     UP 2px more at Kevin's direction (Dec 11, 2026), for a net
+     1px up / 1px left from the original centered spot).
      Because its size
      is in em it scales with the nameplate's font-size, so it
      rides the scroll shrink with the name, in proportion, at
@@ -381,15 +386,23 @@ function kcAttach(v, path){
      NO PULSE on the shield (Kevin's direction): it sits steady.
      The blinking / pulsating yellow line is the divider
      BETWEEN Kevin and Cunningham (.namediv above) — that one
-     keeps its pulse, untouched. */
+     keeps its pulse, untouched.
+     DRAFT REPLACEMENT (Dec 11, 2026 — Kevin): the drawn yellow
+     outline SVG above is replaced by Kevin's new shield artwork
+     — a 3D gold Y-and-three-stars shield on a black field
+     (assets/shield-gold.png, his supplied photo with the white
+     background knocked out to transparency). Same slot, same
+     1.44em height and centering as the old emblem; the box now
+     follows the artwork's own 388 / 512 proportions instead of
+     the old stretched 37.5 / 36 viewBox. */
   .nameshield{
-    display:inline-block; height:1.44em; aspect-ratio:37.5 / 36;
+    display:inline-block; height:1.44em; aspect-ratio:388 / 512;
     margin-left:.16em;
     vertical-align:-.345em;
-    transform:translate(-5px, 1px);
+    transform:translate(-1px, 0px);
   }
-  .nameshield svg{
-    display:block; width:100%; height:100%; overflow:visible;
+  .nameshield img{
+    display:block; width:100%; height:100%;
     filter:drop-shadow(0 1px 6px rgba(0,0,0,.55));
   }
   .pillnav{
@@ -730,6 +743,27 @@ function kcAttach(v, path){
 
   /* project rows */
   .proj{padding:30px 0 8px; border-bottom:1px solid var(--line)}
+  /* Category filter (draft overhaul) — pills above the Selected Work
+     grid; cards fade/slide out, then leave layout via .filter-hidden.
+     Hiding is class-only: no node moves or is removed, and the
+     lightbox resolves tiles by asset src, so its indexing is safe. */
+  .filterbar{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 4px}
+  .fpill{
+    font-family:"IBM Plex Mono", monospace; font-size:10px; font-weight:500;
+    letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); background:transparent;
+    border:1px solid var(--line); border-radius:999px;
+    padding:8px 14px; cursor:pointer;
+    transition:color .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .fpill:hover{color:var(--text); border-color:rgba(255,255,255,.35)}
+  .fpill.is-active{color:#0a0a0c; background:var(--yellow); border-color:var(--yellow)}
+  #work [data-cat]{transition:opacity .25s ease, transform .25s ease}
+  #work [data-cat].filter-out{opacity:0; transform:translateY(6px)}
+  #work [data-cat].filter-hidden{display:none}
+  @media (prefers-reduced-motion: reduce){
+    #work [data-cat]{transition:none}
+  }
   .proj:last-of-type{border-bottom:none}
   .proj-head{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:14px}
   .proj-head .num{font-family:"IBM Plex Mono", monospace; font-size:12px; color:var(--yellow); letter-spacing:.12em}
@@ -740,8 +774,8 @@ function kcAttach(v, path){
     display:inline-flex; align-items:center; gap:7px; min-height:44px;
   }
   .proj-head a:hover{color:var(--yellow)}
-  .proj .line{color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 16px; max-width:720px}
-  .proj .line strong{color:var(--text); font-weight:600}
+  .proj .line, .honda-proj .line{color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 16px; max-width:720px}
+  .proj .line strong, .honda-proj .line strong{color:var(--text); font-weight:600}
   .gal{display:grid; grid-template-columns:1.9fr 1fr; gap:14px}
   .gal .main{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line)}
   .gal .main img{width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:16/10}
@@ -902,10 +936,26 @@ function kcAttach(v, path){
      like the other galleries — the animation defines the row height
      and the 1fr rows above stretch the stills to meet it exactly. */
   .gal .side.honda-side figure img{aspect-ratio:16/8.6; height:100%}
+  /* The Crusher shows THREE images in its grid, like every other
+     gallery (Kevin's direction): the datasheet main plus the two
+     finished-toy photos Kevin supplied (top-down and front 3/4) as
+     the two side tiles. The kitbash datasheet (crusher-b) is NOT a
+     grid tile — it lives in the lightbox set only, reached by
+     Next / Previous, same pattern as the Honda and M577 sets.
+     The side column splits into two equal rows that meet the
+     main's height exactly, same pattern as honda-side above.
+     The two photo tiles get the STANDARD gallery treatment, like
+     every other tile on the page (Kevin's direction): cover fit
+     filling the tile edge to edge and the scroll-zoom effect
+     working — no contain fit, no transform override. */
+  .gal .side.crusher-side{grid-template-rows:1fr 1fr}
+  .gal .side.crusher-side figure{min-height:0}
+  .gal .side.crusher-side figure img{aspect-ratio:16/8.6; height:100%; object-fit:cover}
   @media (max-width:720px){
     /* Phone: the gallery stacks, the two displayed stills sit under
        the animation (the cells still open the lightbox). */
     .gal .side.honda-side figure img{aspect-ratio:16/10}
+    .gal .side.crusher-side figure img{aspect-ratio:16/10}
   }
   /* No downloads anywhere (Kevin's rule): the "↓ Lake Bed 4K" /
      "↓ Side Plume" pills that sat on the Honda gallery stills are
@@ -1320,9 +1370,12 @@ function kcAttach(v, path){
   .logo-cell img[data-logo="virgin"]{width:61px; height:54px}
   .logo-cell img[data-logo="popmech"]{width:92px; height:26px}
   .logo-cell img[data-logo="imaginefx"]{width:128px; height:30px}
-  .logo-text{
-    font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:15px; line-height:1.1;
-    letter-spacing:.06em; text-transform:uppercase; color:#8a8d8a; text-align:center;
+  .logo-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    max-width:100%; max-height:54px; padding:9px 12px;
+    border:1px solid rgba(138,141,138,.55); border-radius:6px;
+    font-family:"Barlow Condensed", sans-serif; font-weight:700; font-size:15px; line-height:1.15;
+    letter-spacing:.06em; text-transform:uppercase; color:#8a8d8a; text-align:center; opacity:.9;
   }
   .logo-also{
     margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
@@ -1376,62 +1429,8 @@ function kcAttach(v, path){
   .contact .phone{margin-top:14px; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
   .contact .phone b{color:#e8e8ea; font-weight:500}
 
-  footer{padding:56px 0 64px; color:var(--muted2); font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; text-align:center; line-height:2}
+  footer{padding:40px 0 44px; color:var(--muted2); font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; text-align:center; line-height:2}
   footer .version-tally{display:block; font-size:10px; line-height:1.2; letter-spacing:.14em; text-transform:none; opacity:.65; white-space:nowrap; text-align:center; margin:0}
-
-  /* ---------- Jump-to-bottom / back-to-spot control ----------
-     ONE small fixed pill in the bottom-right corner — Kevin's
-     direction: a jump DOWN only, never a jump-to-top button.
-     Two states, one control: normally it reads "BOTTOM ↓" and
-     one tap smooth-scrolls to the very bottom of the page; if
-     Kevin was deep in the page and got bounced to the top (an
-     accidental tap), it switches to "BACK ↓" and one tap returns
-     him to the remembered position (see the position-memory
-     script at the end of the body); once he is back it returns
-     to "BOTTOM ↓". Styling follows the pill menu's glass: dark
-     smoked fill, thin grey rim, small tracked mono caps, and
-     Designboom yellow only on hover. It sits quiet — small
-     footprint, low opacity at rest, fading lower when idle (the
-     site's fade language) — so it never sits heavy over gallery
-     content; any scroll or touch wakes it back up. At the very
-     bottom of the page it fades away entirely: there is nowhere
-     further down to jump to. z-index 60 keeps it under the
-     lightboxes (100) and over page content. */
-  .jumpbtn{
-    position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:60;
-    display:inline-flex; align-items:center; gap:7px;
-    min-height:44px; padding:0 15px; border-radius:999px;
-    font-family:"IBM Plex Mono", monospace; font-size:10px; font-weight:500;
-    letter-spacing:.16em; text-transform:uppercase; white-space:nowrap;
-    color:var(--text);
-    background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 55%), rgba(13,13,17,.55);
-    backdrop-filter:blur(12px) saturate(1.6) brightness(1.12);
-    -webkit-backdrop-filter:blur(12px) saturate(1.6) brightness(1.12);
-    border:.5px solid rgba(255,255,255,.28);
-    box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
-    opacity:.72;
-    transition:scale .55s var(--spring-bounce), opacity .45s var(--spring-press),
-      color .2s var(--spring-press), border-color .2s var(--spring-press),
-      background-color .2s var(--spring-press), visibility 0s;
-  }
-  .jumpbtn .arr{font-size:11px; line-height:1}
-  .jumpbtn:hover, .jumpbtn:focus-visible{color:var(--yellow); border-color:rgba(255,255,0,.55); opacity:1}
-  .jumpbtn:active, .jumpbtn.is-pressed{scale:.94; transition-duration:.12s,.12s,.12s,.12s,.12s,.12s; transition-timing-function:var(--spring-press)}
-  .jumpbtn.idle{opacity:.34}
-  .jumpbtn.idle:hover, .jumpbtn.idle:focus-visible{opacity:1}
-  /* The BACK state matters right now — it stays fully awake. */
-  .jumpbtn.is-back{opacity:1}
-  .jumpbtn.is-back.idle{opacity:.85}
-  /* Already at the bottom (or a lightbox owns the screen):
-     fade out and leave the tap layer entirely. */
-  .jumpbtn.away{opacity:0; visibility:hidden; pointer-events:none}
-  @media (max-width:640px){
-    .jumpbtn{right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); padding:0 13px}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .jumpbtn{transition:opacity .2s ease, color .2s ease, border-color .2s ease}
-    .jumpbtn:active, .jumpbtn.is-pressed{scale:1}
-  }
 
   /* Lightbox chrome NEVER pops — the top bar (counter, title, mute)
      and the bottom block (filmstrip, play bar, Previous / Close /
@@ -1637,7 +1636,7 @@ function kcAttach(v, path){
 
 <div class="topbar">
   <div class="toprow">
-    <div class="nameplate" aria-label="Kevin Cunningham"><span class="fn">Kevin</span><span class="namediv" aria-hidden="true"><i></i></span>Cunningham<span class="nameshield" aria-hidden="true"><svg viewBox="0 0 31 36" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 3.2 H26 V15.8 C26 23.9 21.2 30.1 15.5 34 C9.8 30.1 5 23.9 5 15.8 Z" fill="rgba(255,255,0,.05)" stroke="#FFFF00" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8.5 H11 L15.5 13.8 L20 8.5 H24 V11.8 L17.2 18.2 V28.4 L15.5 30 L13.8 28.4 V18.2 L7 11.8 Z" fill="#FFFF00" stroke="#FFFF00" stroke-width="1.05" stroke-linejoin="round"/><path d="M15.5 4.0 L16.15 6.0 L18.26 6.0 L16.56 7.24 L17.2 9.25 L15.5 8.01 L13.8 9.25 L14.44 7.24 L12.74 6.0 L14.85 6.0 Z" fill="#FFFF00" stroke="#FFFF00" stroke-width=".85" stroke-linejoin="round"/><path d="M9.6 19.45 L10.36 21.8 L12.83 21.8 L10.84 23.25 L11.6 25.6 L9.6 24.15 L7.6 25.6 L8.36 23.25 L6.37 21.8 L8.84 21.8 Z" fill="#FFFF00" stroke="#FFFF00" stroke-width=".85" stroke-linejoin="round"/><path d="M21.4 19.45 L22.16 21.8 L24.63 21.8 L22.64 23.25 L23.4 25.6 L21.4 24.15 L19.4 25.6 L20.16 23.25 L18.17 21.8 L20.64 21.8 Z" fill="#FFFF00" stroke="#FFFF00" stroke-width=".85" stroke-linejoin="round"/></svg></span></div>
+    <div class="nameplate" aria-label="Kevin Cunningham"><span class="fn">Kevin</span><span class="namediv" aria-hidden="true"><i></i></span>Cunningham<span class="nameshield" aria-hidden="true"><img data-kc="assets/shield-gold.png" data-kc-eager alt=""></span></div>
   </div>
   <nav class="pillnav" aria-label="Kevin Cunningham Portfolio">
     <a href="#hero" class="active">Hero</a>
@@ -1708,16 +1707,21 @@ function kcAttach(v, path){
   <section class="block" id="work">
     <div class="sec-head">
       <h2>Selected Work</h2>
-      <p>Vehicles first — in portfolio order</p>
+      <p>Autonomous platforms, production vehicles, and collectible systems — concept through engineering sample.</p>
+    </div>
+    <div class="filterbar" role="group" aria-label="Filter selected work by category">
+      <button type="button" class="fpill is-active" data-filter="all" aria-pressed="true">All Work (09)</button>
+      <button type="button" class="fpill" data-filter="vehicles" aria-pressed="false">Autonomous &amp; Vehicles (05)</button>
+      <button type="button" class="fpill" data-filter="toys" aria-pressed="false">Toys &amp; Collectibles (04)</button>
     </div>
 
     <!-- 01 STAR -->
-    <article class="proj">
+    <article class="proj" data-cat="vehicles">
       <div class="proj-head">
         <span class="num">01</span><h3>Samsung STAR UGV</h3><span class="cat">Autonomous Vehicle</span>
         <a href="https://kevincu.artstation.com/projects/oOG5J" target="_blank" rel="noopener">View on ArtStation <span aria-hidden="true">→</span></a>
       </div>
-      <p class="line"><strong>The hero up top.</strong> Autonomous ground vehicle for Samsung Techwin, led as VP of Design at Hiero Tech.</p>
+      <p class="line"><strong>Autonomous ground vehicle architecture</strong> — modular payload packaging and ruggedized exterior surfacing, led as VP of Design at Hiero Tech for Samsung Techwin.</p>
       <div class="gal">
         <div class="main"><img data-kc="assets/display/star-side-new.jpg" alt="Samsung STAR UGV — clean side view" loading="lazy"></div>
         <div class="side">
@@ -1729,11 +1733,11 @@ function kcAttach(v, path){
 
     <!-- 02 SPAR — Caterpillar UGV animation as the main image, two CAT stills stacked beside it.
          Click the animation to open the video lightbox with sound. -->
-    <article class="proj">
+    <article class="proj" data-cat="vehicles">
       <div class="proj-head">
         <span class="num">02</span><h3>SPAR</h3><span class="cat">Caterpillar UGV</span>
       </div>
-      <p class="line"><strong>The Caterpillar UGV, in motion.</strong> The orbit animation takes the main slot, with stills from the same turntable stacked alongside.</p>
+      <p class="line"><strong>Tracked unmanned ground vehicle</strong> — drivetrain kinematics, chassis protection, and a hard industrial form language.</p>
       <div class="gal">
         <div class="main is-video" id="catClipFigure" data-poster="assets/display/cat-ugv-new-poster.jpg">
           <div class="video-wrap" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open CAT UGV orbit video in a lightbox">
@@ -1751,12 +1755,12 @@ function kcAttach(v, path){
     </article>
 
     <!-- 03 SPAR X2 -->
-    <article class="proj">
+    <article class="proj" data-cat="vehicles">
       <div class="proj-head">
         <span class="num">03</span><h3>SPAR X2 Hybrid UTV</h3><span class="cat">Vehicle</span>
         <a href="https://kevincu.artstation.com/projects/2x6rK" target="_blank" rel="noopener">View on ArtStation <span aria-hidden="true">→</span></a>
       </div>
-      <p class="line"><strong>The lead vehicle.</strong> A hybrid UTV concept — stance, packaging, and surface worked out as one machine.</p>
+      <p class="line"><strong>Hybrid UTV concept</strong> — hybrid powertrain packaging, a tactical stance, and an integrated sensor and equipment bay architecture.</p>
       <div class="gal">
         <div class="main"><img data-kc="assets/display/spar-a.jpg" alt="SPAR X2 Hybrid UTV — Forward Thinking Solutions poster" loading="lazy"></div>
         <div class="side">
@@ -1779,10 +1783,11 @@ function kcAttach(v, path){
          is no row underneath the gallery and no separate section
          below it. Muted loop in the gallery; click the animation to
          open it in the Honda Orion Transporter lightbox. Watermark as-is. -->
-    <figure class="honda-proj">
+    <figure class="honda-proj" data-cat="vehicles">
       <div class="proj-head">
         <span class="num">04</span><h3>Honda Orion Transporter</h3><span class="cat">Concept Vehicle</span>
       </div>
+      <p class="line"><strong>Cab-forward aerodynamic proportions</strong> — salt-flat transport utility, with surface execution resolved across every panel.</p>
       <div class="gal">
         <div class="main is-video" id="hondaClipFigure" data-poster="assets/display/honda-transporter-poster.jpg">
           <div class="video-wrap" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Honda Orion Transporter video in a lightbox">
@@ -1809,12 +1814,12 @@ function kcAttach(v, path){
     </figure>
 
     <!-- 05 GUNSLINGER -->
-    <article class="proj">
+    <article class="proj" data-cat="toys">
       <div class="proj-head">
         <span class="num">05</span><h3>Gunslinger</h3><span class="cat">The Corps! · Lanard</span>
         <a href="https://kevincu.artstation.com/projects/BkB4a8" target="_blank" rel="noopener">View on ArtStation <span aria-hidden="true">→</span></a>
       </div>
-      <p class="line"><strong>Tactical kitbash &amp; concept design</strong> for The Corps! — built from parts, resolved into a production direction.</p>
+      <p class="line"><strong>Modular part architecture</strong> — cost-engineered tooling and visual storytelling for a mass-market action vehicle, for The Corps! by Lanard.</p>
       <!-- The STANDARD gallery layout, exactly like every other
            project: the snow-run animation is the big main image —
            muted loop inline, exactly like SPAR and Honda — and the
@@ -1854,12 +1859,12 @@ function kcAttach(v, path){
     </article>
 
     <!-- 06 MAD BOMBER -->
-    <article class="proj">
+    <article class="proj" data-cat="toys">
       <div class="proj-head">
         <span class="num">06</span><h3>Mad Bomber</h3><span class="cat">Collectible Vehicle</span>
         <a href="https://kevincu.artstation.com/projects/eROOa6" target="_blank" rel="noopener">View on ArtStation <span aria-hidden="true">→</span></a>
       </div>
-      <p class="line"><strong>Heavy assault ground attack vehicle</strong> — designed end-to-end as a collectible, concept through final sample.</p>
+      <p class="line"><strong>Collectible vehicle, executed end-to-end</strong> — from initial orthographic concept through tooling sample, with articulated weapons integration.</p>
       <div class="gal">
         <div class="main"><img data-kc="assets/display/bomber-a.jpg" alt="Mad Bomber heavy assault ground attack vehicle — main view" loading="lazy"></div>
         <div class="side">
@@ -1870,12 +1875,12 @@ function kcAttach(v, path){
     </article>
 
     <!-- 07 M577 -->
-    <article class="proj">
+    <article class="proj" data-cat="toys">
       <div class="proj-head">
         <span class="num">07</span><h3>M577 Armored Personnel Carrier</h3><span class="cat">Battle Set</span>
         <a href="https://kevincu.artstation.com/projects/a0A4d9" target="_blank" rel="noopener">View on ArtStation <span aria-hidden="true">→</span></a>
       </div>
-      <p class="line"><strong>Xenomorph Attack battle set</strong> — the M577 APC as a full playset vehicle, interior and all.</p>
+      <p class="line"><strong>Screen-accurate proportions, translated to play</strong> — an interactive battle set with a full interior troop bay and a removable sentry and weapons package.</p>
       <div class="gal">
         <div class="main"><img data-kc="assets/display/m577-a.jpg" alt="M577 Armored Personnel Carrier battle set — main view" loading="lazy"></div>
         <div class="side">
@@ -1886,16 +1891,48 @@ function kcAttach(v, path){
     </article>
 
     <!-- 08 CRUSHER -->
-    <article class="proj">
+    <article class="proj" data-cat="toys">
       <div class="proj-head">
         <span class="num">08</span><h3>The Crusher</h3><span class="cat">The Corps! · Lanard</span>
         <a href="https://kevincu.artstation.com/projects/YGm4nX" target="_blank" rel="noopener">View on ArtStation <span aria-hidden="true">→</span></a>
       </div>
-      <p class="line"><strong>Heavy armored assault vehicle</strong> for The Corps! — the big bruiser of the line.</p>
+      <p class="line"><strong>Heavy armored assault vehicle</strong> for The Corps! — a massed armored silhouette, with wheel and chassis proportions tuned for shelf presence.</p>
       <div class="gal">
-        <div class="main"><img data-kc="assets/display/crusher-a.jpg" alt="The Crusher heavy armored assault vehicle — main view" loading="lazy"></div>
-        <div class="side">
-          <figure><img data-kc="assets/display/crusher-b.jpg" alt="The Crusher heavy armored assault vehicle for The Corps! — alternate view" loading="lazy"></figure>
+        <div class="main"><img data-kc="assets/display/crusher-a.jpg" data-kc-eager alt="The Crusher heavy armored assault vehicle — main view" loading="eager"></div>
+        <div class="side crusher-side">
+          <figure><img data-kc="assets/display/crusher-c.jpg" data-kc-eager alt="The Crusher finished toy — top-down view, red bodywork over oversized monster tires" loading="eager"></figure>
+          <figure><img data-kc="assets/display/crusher-d.jpg" data-kc-eager alt="The Crusher finished toy — front three-quarter view, red bodywork over oversized monster tires" loading="eager"></figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 09 AUTONOMOUS PURSUIT INTERCEPTOR — autonomous police
+         motorcycle concept, gyroscopic self-balancing, fully
+         electric, two-wheel drive, shown in profile in a white
+         studio. The gallery shows just "09" and the title —
+         nothing else (Kevin's direction): no description line, no
+         spec sheet on the tile. The 2K clip loops muted below the
+         title, and the tile IS selectable like the other gallery
+         animations: clicking it opens the lightbox, which holds
+         ONLY the clip, playing with NO SOUND — muted always, its
+         soundtrack never plays (the music doesn't fit a police
+         bike). NO SPEC SHEET anywhere on this item (Kevin killed
+         it entirely): no panel in the gallery, no overlay in the
+         lightbox — nothing ever overlaps the motorcycle. The
+         poster is a frame taken from the clip itself. -->
+    <article class="proj" data-cat="vehicles">
+      <div class="proj-head">
+        <span class="num">09</span><h3>Autonomous Pursuit Interceptor</h3><span class="cat">Autonomous Vehicle</span>
+      </div>
+      <p class="line"><strong>Autonomous police interceptor</strong> — a gyroscopically self-balancing, fully electric two-wheel pursuit motorcycle: two-wheel drive, supercapacitor power, and a fully reactive suspension that can hop curbs and obstacles in pursuit.</p>
+      <div class="gal single">
+        <div class="main is-video" id="interceptorClipFigure" data-poster="assets/display/interceptor-studio-poster.jpg">
+          <div class="video-wrap" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Autonomous Pursuit Interceptor video in a lightbox">
+            <video id="interceptorClip" data-kc="assets/interceptor-studio.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/interceptor-studio-poster.jpg" aria-label="Autonomous Pursuit Interceptor — autonomous police motorcycle, gyroscopic self-balancing, fully electric, two-wheel drive, powered by high-capacity supercapacitors, no batteries, fully reactive suspension — in profile in a white studio, wheels turning before a motion-blur surge">
+            </video>
+          </div>
+          <!-- No player controls in the gallery — the clip just
+               plays clean. Controls live in the lightbox. -->
         </div>
       </div>
     </article>
@@ -2008,36 +2045,6 @@ function kcAttach(v, path){
       </div>
     </article>
 
-    <!-- 09 AUTONOMOUS PURSUIT INTERCEPTOR — autonomous police
-         motorcycle concept, gyroscopic self-balancing, fully
-         electric, two-wheel drive, shown in profile in a white
-         studio. The gallery shows just "09" and the title —
-         nothing else (Kevin's direction): no description line, no
-         spec sheet on the tile. The 2K clip loops muted below the
-         title, and the tile IS selectable like the other gallery
-         animations: clicking it opens the lightbox, which holds
-         ONLY the clip, playing with NO SOUND — muted always, its
-         soundtrack never plays (the music doesn't fit a police
-         bike). NO SPEC SHEET anywhere on this item (Kevin killed
-         it entirely): no panel in the gallery, no overlay in the
-         lightbox — nothing ever overlaps the motorcycle. The
-         poster is a frame taken from the clip itself. -->
-    <article class="proj">
-      <div class="proj-head">
-        <span class="num">09</span><h3>Autonomous Pursuit Interceptor</h3>
-      </div>
-      <div class="gal single">
-        <div class="main is-video" id="interceptorClipFigure" data-poster="assets/display/interceptor-studio-poster.jpg">
-          <div class="video-wrap" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Autonomous Pursuit Interceptor video in a lightbox">
-            <video id="interceptorClip" data-kc="assets/interceptor-studio.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/interceptor-studio-poster.jpg" aria-label="Autonomous Pursuit Interceptor — autonomous police motorcycle, gyroscopic self-balancing, fully electric, two-wheel drive, powered by high-capacity supercapacitors, no batteries, fully reactive suspension — in profile in a white studio, wheels turning before a motion-blur surge">
-            </video>
-          </div>
-          <!-- No player controls in the gallery — the clip just
-               plays clean. Controls live in the lightbox. -->
-        </div>
-      </div>
-    </article>
-
   </section>
 
   <!-- ============ LOGO WALL ============ -->
@@ -2049,7 +2056,7 @@ function kcAttach(v, path){
     <div class="logowall" aria-label="Client logos">
       <div class="logo-cycle"><div class="logo-row logo-set on"><div class="logo-cell"><img data-kc="assets/logos/honda.png" data-logo="honda" alt="Honda" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/jeep.png" data-logo="jeep" alt="Jeep" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/generalmotors.png" data-logo="generalmotors" alt="GM" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/nissan.png" data-logo="nissan" alt="Nissan" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/lexus.png" data-logo="lexus" alt="Lexus" loading="lazy"></div></div>
       <div class="logo-row logo-set"><div class="logo-cell"><img data-kc="assets/logos/activision.png" data-logo="activision" alt="Activision" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/ea.png" data-logo="ea" alt="EA" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/digitaldomain.png" data-logo="digitaldomain" alt="Digital Domain" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/hasbro.png" data-logo="hasbro" alt="Hasbro" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/imagineering.png" data-logo="imagineering" alt="Disney Imagineering" loading="lazy"></div></div>
-      <div class="logo-row logo-set"><div class="logo-cell"><img data-kc="assets/logos/boeing.png" data-logo="boeing" alt="Boeing" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/teague.png" data-logo="teague" alt="Teague" loading="lazy"></div><div class="logo-cell"><span class="logo-text">Carnegie Mellon Robotics</span></div><div class="logo-cell"><span class="logo-text">Metalcrafters</span></div><div class="logo-cell"><span class="logo-text">Lanard Toys</span></div></div>
+      <div class="logo-row logo-set"><div class="logo-cell"><img data-kc="assets/logos/boeing.png" data-logo="boeing" alt="Boeing" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/teague.png" data-logo="teague" alt="Teague" loading="lazy"></div><div class="logo-cell"><span class="logo-badge">Carnegie Mellon Robotics</span></div><div class="logo-cell"><span class="logo-badge">Metalcrafters</span></div><div class="logo-cell"><span class="logo-badge">Lanard Toys</span></div></div>
       <div class="logo-row logo-set"><div class="logo-cell"><img data-kc="assets/logos/samsung.png" data-logo="samsung" alt="Samsung" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/mcdonalds.png" data-logo="mcdonalds" alt="McDonald&apos;s" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/virgin.png" data-logo="virgin" alt="Virgin" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/popmech.png" data-logo="popmech" alt="Popular Mechanics" loading="lazy"></div><div class="logo-cell"><img data-kc="assets/logos/imaginefx.png" data-logo="imaginefx" alt="ImagineFX" loading="lazy"></div></div></div>
       <div class="logo-also"><span>Also:</span> Carnegie Mellon Robotics · Metalcrafters · Automobile Magazine · Car Styling · Mechanical Engineering · Ballistic Publishing Concept Book</div>
     </div>
@@ -2084,12 +2091,6 @@ function kcAttach(v, path){
   </footer>
 </main>
 
-<!-- Jump DOWN only (Kevin's direction — no jump-to-top anywhere):
-     normally "BOTTOM ↓" to the very bottom of the page; after a
-     bounce to the top from deep in the page it becomes "BACK ↓"
-     and returns to the remembered position. Driven by the
-     position-memory script at the end of the body. -->
-<button type="button" class="jumpbtn" id="jumpBtn" aria-label="Jump to the bottom of the page"><span class="lbl">Bottom</span><span class="arr" aria-hidden="true">↓</span></button>
 
 <!-- ============ LIGHTBOX ============ -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox" hidden>
@@ -2212,7 +2213,13 @@ function kcAttach(v, path){
      so its wrapper is fetched up front like the hero's — and the
      two new Gunslinger stills (arctic / desert) get the same
      treatment, with all three wrappers also preloaded in the
-     <head>, so those tiles are painted, never empty boxes. */
+     <head>, so those tiles are painted, never empty boxes.
+     The three Crusher tiles (datasheet main + Kevin's two
+     finished-toy photos) get the same eager treatment and the
+     same head preloads: in the full-page capture they sat blank
+     while lazy, exactly like the Globe tile did, and Kevin's
+     photos must be visibly painted — full and uncropped — not
+     left to a lazy-load race. */
   var eager = Array.prototype.slice.call(document.querySelectorAll('img[data-kc-eager]'));
   eager.forEach(arm);
   var rest = Array.prototype.slice.call(document.querySelectorAll('img[data-kc]')).filter(function(im){
@@ -2308,11 +2315,11 @@ function kcAttach(v, path){
       meta:'<span>Type <b>Concept Vehicle</b></span><span>Hero <b>Project 02 / 04</b></span>' },
     { kicker:'Caterpillar &nbsp;·&nbsp; UGV',
       title:'SPAR <span>CAT UGV</span>',
-      sub:'<strong>The Caterpillar UGV, in motion.</strong> The orbit animation takes the main slot, with stills from the same turntable stacked alongside.',
+      sub:'<strong>Tracked unmanned ground vehicle</strong> — drivetrain kinematics, chassis protection, and a hard industrial form language.',
       meta:'<span>Type <b>Caterpillar UGV</b></span><span>Hero <b>Project 03 / 04</b></span>' },
     { kicker:'Hybrid UTV &nbsp;·&nbsp; Concept',
       title:'SPAR X2 <span>Hybrid UTV</span>',
-      sub:'<strong>The lead vehicle.</strong> A hybrid UTV concept — stance, packaging, and surface worked out as one machine.',
+      sub:'<strong>Hybrid UTV concept</strong> — hybrid powertrain packaging, a tactical stance, and an integrated sensor and equipment bay architecture.',
       meta:'<span>Type <b>Vehicle</b></span><span>Hero <b>Project 04 / 04</b></span>' }
   ];
   var DURATION = 6200;
@@ -2501,9 +2508,17 @@ function kcAttach(v, path){
     {src:'assets/m577-c.jpg', proj:'M577 APC', view:'Sentry gun + weapons package', alt:'UA 571-C sentry gun and infantry weapons package'},
     {src:'assets/m577-d.jpg', proj:'M577 APC', view:'Pyro flamethrower', alt:'M24 pyro flamethrower weapon model'},
     {src:'assets/m577-e.jpg', proj:'M577 APC', view:'Sentry gun portrait', alt:'UA-571C sentry gun system portrait spec'},
-    /* The Crusher — 2 (already complete) */
+    /* The Crusher — 4 in the lightbox: the two datasheets plus the
+       two finished-toy photographs Kevin supplied (top-down and
+       front three-quarter, exactly as he sent them — the full-res
+       files are byte-identical to his uploads). The grid above
+       displays only three (datasheet main + the two photos); the
+       kitbash datasheet (crusher-b) is lightbox-only, reached by
+       Next / Previous from the displayed tiles. */
     {src:'assets/crusher-a.jpg', proj:'The Crusher', view:'Main view', alt:'The Crusher heavy armored assault vehicle — main view'},
     {src:'assets/crusher-b.jpg', proj:'The Crusher', view:'Alternate view', alt:'The Crusher — alternate view'},
+    {src:'assets/crusher-c.jpg', proj:'The Crusher', view:'Finished toy — top-down', alt:'The Crusher finished toy — top-down view, red bodywork over oversized monster tires'},
+    {src:'assets/crusher-d.jpg', proj:'The Crusher', view:'Finished toy — front three-quarter', alt:'The Crusher finished toy — front three-quarter view, red bodywork over oversized monster tires'},
     /* Honda Orion Transporter — five stills in this generic set.
        Two are displayed in the gallery grid beside the animation —
        the front desert shot (top) and the dust-plume side view
@@ -4901,168 +4916,62 @@ function kcAttach(v, path){
 })();
 </script>
 <script>
-/* ---------- Position memory + jump-to-bottom (Kevin's two asks) ----------
-   1) JUMP TO BOTTOM ONLY. The corner pill (#jumpBtn) smooth-scrolls
-      to the very bottom of the page in one tap. There is deliberately
-      NO jump-to-top control anywhere on the page.
-   2) THE REMEMBER THING. The page continuously remembers where Kevin
-      is (localStorage, key below — a settled position is written once
-      scrolling pauses, and again as the page is left):
-        a) RELOAD / RETURN — if a remembered position exists, the page
-           restores it instead of starting at the top (a #hash in the
-           URL wins, and the browser's own restoration is set to
-           manual so the two never fight).
-        b) BOUNCED TO THE TOP — while Kevin is settled deep in the
-           page, that depth is kept as his spot. If he suddenly lands
-           back near the top (an accidental tap — the pill menu's
-           Hero link is the usual culprit), the pill switches to its
-           "BACK ↓" state and one tap returns him to the spot; once
-           he is back (or scrolls on himself), it returns to the plain
-           "BOTTOM ↓" state.
-      The spot is only ever a DEEP settled position (> 240px): settling
-      at the top never erases it, which is what makes the bounce-back
-      possible. Storage is wrapped in try/catch — if localStorage is
-      unavailable the in-session memory still works. */
+/* Site always opens at the top: no scroll-position restore
+   on load (Kevin's fix, Dec 9, 2026). scrollRestoration stays
+   manual so the browser does not restore either. (The Bottom /
+   Back jump pill that used to share this script was removed in
+   the draft overhaul.) */
+if('scrollRestoration' in history){
+  try{ history.scrollRestoration = 'manual'; }catch(err){}
+}
+</script>
+<script>
+/* Category filter for Selected Work (draft overhaul): the three
+   pills show/hide the numbered project cards by their data-cat.
+   Class-only hiding — no node is removed or reordered, and the
+   lightbox resolves every tile by asset src, so gallery indexing
+   is untouched. The Process / Sketches / Misc. block carries no
+   data-cat and stays under every filter. */
 (function(){
-  var btn = document.getElementById('jumpBtn');
-  if(!btn) return;
-  var lbl = btn.querySelector('.lbl');
-  var KEY = 'kc-scroll-spot';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var behavior = function(){ return reduced.matches ? 'auto' : 'smooth'; };
-
-  function store(y){
-    try{ localStorage.setItem(KEY, String(Math.round(y))); }catch(err){}
-  }
-  function recall(){
-    try{
-      var v = parseInt(localStorage.getItem(KEY), 10);
-      return (isFinite(v) && v > 240) ? v : 0;
-    }catch(err){ return 0; }
-  }
-
-  var spotY = recall();      /* remembered deep position (0 = none yet) */
-  var backMode = false;      /* pill is in its BACK ↓ state */
-  var settleT = null;
-  var idleT = null;
-  var restoring = 0;         /* position we are restoring to, if any */
-  var userDrove = false;     /* visitor scrolled by hand since restore began */
-
-  function maxY(){
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-  function atBottom(){ return window.scrollY >= maxY() - 48; }
-  function anyLightboxOpen(){
-    return ['lightbox','videoLightbox','hondaLightbox'].some(function(id){
-      var b = document.getElementById(id); return b && !b.hidden;
+  var bar = document.querySelector('.filterbar');
+  if(!bar) return;
+  var pills = Array.prototype.slice.call(bar.querySelectorAll('.fpill'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#work [data-cat]'));
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apply(filter){
+    pills.forEach(function(p){
+      var on = p.getAttribute('data-filter') === filter;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-  }
-
-  /* Pill state: BACK only while Kevin is near the top with a deep
-     spot remembered; hidden while he is already at the bottom or a
-     lightbox owns the screen; BOTTOM otherwise. */
-  var lastBack = null, lastAway = null;
-  function render(){
-    var y = window.scrollY;
-    backMode = spotY > 600 && y <= 140 && (spotY - y) > 600;
-    if(backMode !== lastBack){
-      lastBack = backMode;
-      if(backMode){
-        if(lbl) lbl.textContent = 'Back';
-        btn.setAttribute('aria-label', 'Back down to where you were on the page');
-      } else {
-        if(lbl) lbl.textContent = 'Bottom';
-        btn.setAttribute('aria-label', 'Jump to the bottom of the page');
+    cards.forEach(function(card){
+      var showIt = filter === 'all' || card.getAttribute('data-cat') === filter;
+      if(card._filterT){ clearTimeout(card._filterT); card._filterT = null; }
+      if(showIt){
+        if(card.classList.contains('filter-hidden')){
+          card.classList.remove('filter-hidden');
+          card.classList.add('filter-out');
+          void card.offsetWidth;
+          card.classList.remove('filter-out');
+        } else {
+          card.classList.remove('filter-out');
+        }
+      } else if(reduced){
+        card.classList.add('filter-hidden');
+        card.classList.remove('filter-out');
+      } else if(!card.classList.contains('filter-hidden')){
+        card.classList.add('filter-out');
+        card._filterT = setTimeout(function(){
+          card._filterT = null;
+          card.classList.add('filter-hidden');
+          card.classList.remove('filter-out');
+        }, 240);
       }
-      btn.classList.toggle('is-back', backMode);
-    }
-    var away = atBottom() || anyLightboxOpen();
-    if(away !== lastAway){
-      lastAway = away;
-      btn.classList.toggle('away', away);
-    }
-  }
-  function wake(){
-    btn.classList.remove('idle');
-    if(idleT) clearTimeout(idleT);
-    idleT = setTimeout(function(){ btn.classList.add('idle'); }, 3000);
-  }
-
-  /* A position counts as remembered once scrolling settles on it:
-     deep settles become the spot (and are stored); any settle is
-     stored for the reload restore — except a settle at the top
-     right after a bounce, which must not overwrite the spot that
-     BACK is about to return to. Settling at the top on purpose
-     (no deep spot pending a return) still stores 0, so a reload
-     then honestly starts at the top. */
-  function onSettle(){
-    var y = window.scrollY;
-    if(y > 240){ spotY = y; store(y); }
-    else if(!backMode){ store(0); }
-    render();
-  }
-  window.addEventListener('scroll', function(){
-    if(restoring && Math.abs(window.scrollY - restoring) > 4) userDrove = true;
-    if(settleT) clearTimeout(settleT);
-    settleT = setTimeout(onSettle, 350);
-    render();
-    wake();
-  }, {passive:true});
-  window.addEventListener('resize', render, {passive:true});
-  window.addEventListener('pagehide', function(){
-    var y = window.scrollY;
-    if(y > 240) store(y);
-  });
-  document.addEventListener('visibilitychange', function(){
-    if(document.visibilityState === 'hidden'){
-      var y = window.scrollY;
-      if(y > 240) store(y);
-    }
-  });
-  /* Lightboxes opening/closing hides/shows the pill with the page. */
-  if(window.MutationObserver){
-    var mo = new MutationObserver(render);
-    ['lightbox','videoLightbox','hondaLightbox'].forEach(function(id){
-      var b = document.getElementById(id);
-      if(b) mo.observe(b, {attributes:true, attributeFilter:['hidden']});
     });
   }
-
-  function goBottom(){
-    var target = maxY();
-    window.scrollTo({top: target, behavior: behavior()});
-    /* Lazy media can stretch the page while the glide runs — one
-       follow-up pass lands on the true bottom if the first fell
-       short and the visitor has not taken over scrolling. */
-    var startY = window.scrollY;
-    setTimeout(function(){
-      if(window.scrollY < startY) return; /* visitor scrolled up — theirs */
-      if(!atBottom()) window.scrollTo({top: maxY(), behavior: behavior()});
-    }, reduced.matches ? 60 : 750);
-  }
-  function goBack(){
-    var y = Math.min(spotY, maxY());
-    window.scrollTo({top: y, behavior: behavior()});
-    /* Landing settles the state via onSettle; force a render once
-       the glide is done so the pill is BOTTOM again even if the
-       settle timer raced. */
-    setTimeout(render, reduced.matches ? 60 : 750);
-  }
-  btn.addEventListener('click', function(){
-    wake();
-    if(backMode) goBack(); else goBottom();
+  pills.forEach(function(p){
+    p.addEventListener('click', function(){ apply(p.getAttribute('data-filter')); });
   });
-  btn.addEventListener('pointerdown', wake, {passive:true});
-
-  /* Site always opens at the top: no scroll-position restore
-     on load (Kevin's fix, Dec 9, 2026). scrollRestoration stays
-     manual so the browser does not restore either. The Bottom /
-     Back pill still tracks the spot within a visit. */
-  if('scrollRestoration' in history){
-    try{ history.scrollRestoration = 'manual'; }catch(err){}
-  }
-  render();
-  wake();
 })();
 </script>
 </body>
