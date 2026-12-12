@@ -9,10 +9,10 @@
 <link rel="preload" as="script" href="assets/shield-gold.png.js?v=2" />
 <link rel="preload" as="script" href="assets/display/gunslinger-a.jpg.js?v=2" />
 <link rel="preload" as="script" href="assets/display/gunslinger-f.jpg.js?v=2" />
-<link rel="preload" as="script" href="assets/display/globe-sketch.jpg.js?v=2" />
 <link rel="preload" as="script" href="assets/display/crusher-a.jpg.js?v=2" />
 <link rel="preload" as="script" href="assets/display/crusher-c.jpg.js?v=2" />
 <link rel="preload" as="script" href="assets/display/crusher-d.jpg.js?v=2" />
+<link rel="preload" as="script" href="assets/display/globe-sketch.jpg.js?v=2" />
 <title>Kevin Cunningham — Industrial Designer | Vehicle &amp; Toy Design — Los Angeles</title>
 <meta name="description" content="Industrial designer Kevin Cunningham in Los Angeles — industrial, product &amp; transportation design for vehicles and toys. Honda R&amp;D, Hasbro, Lanard Toys." />
 <meta name="robots" content="index, follow" />
@@ -830,67 +830,45 @@ function kcAttach(v, path){
      script sets their transform. */
   .gal.single{grid-template-columns:1fr}
   .gal.single .main img{aspect-ratio:21/10}
-  /* Process — Time-lapse ONLY (scoped ratio fix): the single-tile
-     21/10 rule above targets img elements, not video, so the
-     Process tile's video kept the generic 16/10 video ratio and
-     rendered taller than the other wide single tiles. This rule
-     is scoped to the Process tile's figure alone — no shared rule
+  /* Process main tile — the standard gallery main (Kevin's
+     direction): one large tile on the left at the shared 16/10
+     video ratio, exactly like the other projects' main slots.
+     Scoped to the Process tile's figure alone — no shared rule
      is modified, and item 09's sizing is untouched. */
-  #timelapseClipFigure video{aspect-ratio:21/10; width:100%; object-fit:cover}
+  #timelapseClipFigure video{aspect-ratio:16/10; width:100%; object-fit:cover}
   /* Process side tiles — two tiles stacked beside the main tile,
      in the same gallery styling as every other project's side
      column. Their crop ratio is scoped to this side column only
      and sized so the two stacked tiles plus the gap meet the main
-     tile's 21/10 height: the main tile defines the row and the
-     side tiles stretch to meet it, like the other galleries. */
+     tile's height: the main tile defines the row and the side
+     tiles stretch to meet it, like the other galleries. */
   .gal .side.timelapse-side{grid-template-rows:1fr 1fr}
   .gal .side.timelapse-side figure{min-height:0}
-  .gal .side.timelapse-side figure img{aspect-ratio:23/10}
-  /* The two Process side tiles are now videos (Blundr Bus, hubless
-     bike): each fills its side figure at the same crop ratio the
-     stage stills used, so the side column still meets the main
-     tile's height exactly. Scoped to this side column only. */
-  .gal .side.timelapse-side figure video{width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:23/10; background:#000}
-  /* Process / Sketches / Misc. — ONE gallery block of four pieces
-     (Kevin's direction): the left column holds the KA-CHUNK main
-     tile with the hubless bike time-lapse directly under it; the
-     right column holds the Blundr Bus time-lapse with the Globe
-     Racer sketch directly under it. The columns are proportioned
-     (1.53fr / 1fr) so the two stacks stand the same height — main
-     (21/10) + bike (23/10) on the left balances Blundr (23/10) +
-     the near-square sketch (2048/1970) on the right — and each
-     column's lower tile flexes to absorb any rounding, its
-     picture filling the tile edge to edge. All four pieces form
-     one solid gallery block: no separate row under the gallery
-     and no empty black space beside the sketch. The drawing
-     keeps its own near-square ratio, so the handwritten callouts
-     at the top of the sketch are never cropped away. Scoped to
-     this gallery only. */
-  .gal.process-gal{grid-template-columns:1.53fr 1fr}
-  /* Phones keep the shared single-column stack (the scoped
-     two-column rule above outranks the shared .gal phone rule,
-     so it is restated here for this gallery). */
+  .gal .side.timelapse-side figure img{aspect-ratio:16/8.6}
+  /* The two Process side tiles are videos (Blundr Bus on top,
+     hubless bike below): each fills its side figure at the
+     standard side-tile crop (16/8.6), so the side column meets
+     the main tile's height exactly. Scoped to this side column
+     only. */
+  .gal .side.timelapse-side figure video{width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:16/8.6; background:#000}
+  /* Process / Sketches / Misc. — the STANDARD gallery layout,
+     exactly like every other project (Kevin's direction): THREE
+     pieces displayed — the KA-CHUNK time-lapse as the one large
+     tile on the left, and the Blundr Bus and hubless bike
+     time-lapses as the two small tiles stacked on the right.
+     No scoped column proportions: it uses the shared .gal /
+     .side structure and ratios untouched. The Globe Racer
+     sketch is NOT a gallery tile anymore — like the lightbox-only
+     stills in the Honda and Crusher sets, it lives in the
+     Process lightbox set only, reached by Next / Previous from
+     any displayed tile: the section keeps FOUR pieces total —
+     3 in the grid, the sketch as the lightbox-only 4th. */
+  /* Phones keep the shared single-column stack. */
   @media (max-width:720px){
     .gal.process-gal{grid-template-columns:1fr}
   }
-  .gal.process-gal .process-left{display:flex; flex-direction:column; gap:14px; min-height:0}
-  .gal.process-gal .process-left .main{flex:0 0 auto}
-  /* The bike tile in the left column carries the same tile
-     styling, press dip and focus ring as the side figures it
-     used to sit with (shared rules above target .gal .side
-     figure, which it no longer is). */
-  .gal.process-gal .process-left figure{flex:1 1 auto; min-height:0; margin:0; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); position:relative; cursor:pointer; transition:scale .55s var(--spring-bounce), border-color .22s var(--spring-press), filter .22s var(--spring-press)}
-  .gal.process-gal .process-left figure:active, .gal.process-gal .process-left figure.is-pressed{scale:.985; filter:brightness(1.07); transition-duration:.14s,.14s,.14s; transition-timing-function:var(--spring-press)}
-  .gal.process-gal .process-left figure:focus-visible{outline:2px solid var(--yellow); outline-offset:3px}
-  .gal.process-gal .process-left figure video{width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:23/10; background:#000}
-  @media (prefers-reduced-motion: reduce){
-    .gal.process-gal .process-left figure{transition:none}
-    .gal.process-gal .process-left figure:active{scale:1; filter:none}
-  }
-  .gal .side.timelapse-side.process-side{display:flex; flex-direction:column; grid-template-rows:none}
-  .gal .side.timelapse-side.process-side figure{flex:0 0 auto; min-height:0}
-  .gal .side.timelapse-side.process-side figure.sketch-fig{flex:1 1 auto}
-  .gal .side.timelapse-side.process-side figure.sketch-fig img{aspect-ratio:2048/1970}
+  .gal .side.timelapse-side.process-side{grid-template-rows:1fr 1fr}
+  .gal .side.timelapse-side.process-side figure{min-height:0}
   /* Gunslinger — the STANDARD gallery layout, exactly like every
      other project on the page (Kevin's direction): the existing
      snow-run video in the main slot, and TWO side images only —
@@ -1964,31 +1942,28 @@ function kcAttach(v, path){
          direction, so it can hold sketches and renderings alongside
          the time-lapses and show how the work gets thought through).
          It sits at the bottom of the vehicle gallery, immediately
-         BEFORE item 09. THREE painting time-lapse clips lead: the
-         main tile is the grayscale "KA-CHUNK" VW-bus walking mech,
-         painted from rough sketch to finished piece in 60 seconds:
-         the clip loops muted in the grid at the wide 21/10 tile
-         ratio (scoped rule on #timelapseClipFigure above), and its
-         poster is the near-final frame of the clip itself (~58s
-         in — the finished walker as the focus, not the early frames
-         where the painting sits small over the pale stage). Beside
-         it, in the same gallery styling and side-tile ratio as the
-         other projects, sit the two other process clips, each
-         looping muted in the grid: "Blundr Bus", a twin-stack steam
-         tractor pulled out of smoke (poster: the finished painting
-         at ~47.5s, before the WRLD RUST title card), and the hubless
-         concept motorcycle painting (poster: the finished bike at
-         ~43s). The four pieces form ONE gallery block in two
-         columns of equal height: the left column holds the main
-         tile with the bike clip under it, the right column holds
-         the Blundr Bus clip with the globe concept sketch Kevin
-         added under it: a car riding a rotating road
-         ring around a globe, the mechanism worked out in
-         handwritten callouts on the drawing itself. All four pieces are slides of the one
-         "Process / Sketches / Misc." lightbox group: clicking any
-         tile opens the lightbox on that tile's own slide, and
+         BEFORE item 09. The gallery displays THREE pieces only, in
+         the standard layout like every other project (Kevin's
+         direction): the grayscale "KA-CHUNK" VW-bus walking mech
+         time-lapse as the one large main tile on the left — painted
+         from rough sketch to finished piece in 60 seconds, looping
+         muted in the grid at the standard 16/10 main ratio, its
+         poster the near-final frame of the clip itself (~58s in) —
+         and the two other process clips as the small tiles stacked
+         on the right, each looping muted in the grid: "Blundr Bus",
+         a twin-stack steam tractor pulled out of smoke (poster: the
+         finished painting at ~47.5s, before the WRLD RUST title
+         card), over the hubless concept motorcycle painting
+         (poster: the finished bike at ~43s). The section keeps
+         FOUR pieces total: the lightbox holds all four — clicking
+         any tile opens the lightbox on that tile's own slide, and
          Prev / Next steps through all four, the videos playing
-         muted (silent:true — same treatment as item 09).
+         muted (silent:true — same treatment as item 09). The
+         fourth piece, the Globe Racer concept sketch, is
+         lightbox-only: not a grid tile anymore, reached by Next /
+         Previous in the lightbox — the same pattern as the
+         Crusher gallery (3 tiles displayed, 4th image in the
+         lightbox only).
          View-only, like everything on the page: no download
          affordance anywhere. -->
     <article class="proj">
@@ -1996,15 +1971,11 @@ function kcAttach(v, path){
         <h3>Process / Sketches / Misc.</h3>
       </div>
       <p class="line"><strong>How the work gets made</strong> — sketches, renderings and painting time-lapses: the loose thinking, the annotated concepts and the pieces built up in stages, before anything is finished.</p>
-      <!-- ONE gallery for the whole section: the time-lapse tiles
-           and the globe sketch are tiles of this single .gal — the
-           sketch is a side tile inside the section's gallery,
-           grouped with the time-lapses, not a block below the
-           section and not a main-size item of its own, and it
-           appears nowhere else on the page (the main Selected Work
-           gallery never carries it). -->
+      <!-- ONE gallery for the whole section, THREE tiles only:
+           KA-CHUNK large on the left, Blundr Bus and the hubless
+           bike stacked on the right — the standard .gal layout,
+           exactly like every other project on the page. -->
       <div class="gal process-gal">
-       <div class="process-left">
         <div class="main is-video" id="timelapseClipFigure" data-poster="assets/display/kachunk-timelapse-poster.jpg">
           <div class="video-wrap" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the KA-CHUNK painting time-lapse in a lightbox">
             <video id="timelapseClip" data-kc="assets/kachunk-timelapse.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/kachunk-timelapse-poster.jpg" aria-label="KA-CHUNK — grayscale digital painting time-lapse: a VW bus rebuilt as a two-legged walking mech, painted from rough sketch to finished piece">
@@ -2013,54 +1984,30 @@ function kcAttach(v, path){
           <!-- No player controls in the gallery — the clip just
                plays clean. Controls live in the lightbox. -->
         </div>
-        <!-- The hubless bike time-lapse sits in the LEFT column,
-             directly under the KA-CHUNK main tile, so this column
-             (main 21/10 + bike 23/10) stands the same height as
-             the right column (Blundr Bus 23/10 + the near-square
-             globe sketch): all four pieces form one solid
-             gallery block, with no empty black space under the
-             main tile beside the sketch. Its lightbox wiring is
-             by element ID (bikeClipFigure / bikeClip below), so
-             it opens its own Process slide exactly as before. -->
-        <figure id="bikeClipFigure" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the hubless motorcycle painting time-lapse in a lightbox">
-          <video id="bikeClip" data-kc="assets/hubless-bike-timelapse.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/hubless-bike-poster.jpg" aria-label="Hubless concept motorcycle — digital painting time-lapse: a hubless-wheel concept bike in black and white, painted from sketch to finished piece">
-          </video>
-        </figure>
-       </div>
         <div class="side timelapse-side process-side">
           <figure id="blundrClipFigure" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the Blundr Bus painting time-lapse in a lightbox">
             <video id="blundrClip" data-kc="assets/blundr-bus-timelapse.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/blundr-bus-poster.jpg" aria-label="Blundr Bus — grayscale digital painting time-lapse: a twin-stack steam tractor with BLUNDR BUS on its front medallion, painted out of smoke from rough block-in to finished piece">
             </video>
           </figure>
-          <!-- Globe concept sketch — Kevin's black-and-white concept
-               drawing as the lower tile of this gallery's right
-               column, stacked under the Blundr Bus time-lapse, with
-               the KA-CHUNK main tile and the hubless bike clip
-               stacked in the left column at the same height — all
-               four pieces inside the one Process gallery block, no
-               separate row below it and no empty black space beside
-               the sketch (Kevin's direction: inside the Process
-               gallery, grouped with the time-lapses — never a
-               main-size tile of its own in the page flow): a car
-               riding a road ring that wraps a globe, framed by a
-               laurel wreath, with the idea annotated in Kevin's own
-               hand on the drawing — "ROAD ROTATES", "GLOBE ROTATES",
-               "CAR", "ROAD ON FIRE FROM CA". The tile keeps the
-               drawing's near-square ratio so no callout is cropped;
-               the generic gallery wiring opens it in the lightbox as
-               the fourth slide of the Process / Sketches / Misc.
-               group. View-only. -->
-          <!-- Eager, not lazy (data-kc-eager), its wrapper preloaded
-               in the <head>, AND decoding="sync": the drawing is
-               fetched AND decoded the moment the page loads, like
-               the hero's, so the tile is painted with the drawing —
-               never an empty black box. (decoding="async", left over
-               from an earlier build, let the browser defer this one
-               tile's decode indefinitely while every other eager
-               tile painted — the black box in every capture.) It is
-               the ONLY globe sketch on the page, and this section is
-               its only home. -->
-          <figure class="sketch-fig"><img data-kc="assets/display/globe-sketch.jpg" data-kc-eager alt="Globe Racer concept sketch — black-and-white drawing of a car riding a rotating road ring around a globe, framed by a laurel wreath, with handwritten callouts: Road rotates, Globe rotates, Car, Road on fire from CA" loading="eager" decoding="sync"></figure>
+          <!-- The hubless bike time-lapse is the lower of the two
+               small tiles stacked on the right, under the Blundr
+               Bus clip — the gallery displays THREE pieces only:
+               KA-CHUNK large on the left, these two stacked on
+               the right, exactly like every other project. Its
+               lightbox wiring is by element ID (bikeClipFigure /
+               bikeClip), so it opens its own Process slide
+               exactly as before. -->
+          <figure id="bikeClipFigure" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the hubless motorcycle painting time-lapse in a lightbox">
+            <video id="bikeClip" data-kc="assets/hubless-bike-timelapse.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/hubless-bike-poster.jpg" aria-label="Hubless concept motorcycle — digital painting time-lapse: a hubless-wheel concept bike in black and white, painted from sketch to finished piece">
+            </video>
+          </figure>
+          <!-- Globe concept sketch — NOT a gallery tile anymore
+               (Kevin's direction: the gallery displays 3 pieces
+               only). Like the lightbox-only stills in the Honda
+               and Crusher sets, the drawing lives in the Process
+               lightbox set only: open any displayed tile and step
+               Next / Previous to reach it as the fourth slide of
+               the Process / Sketches / Misc. group. View-only. -->
         </div>
       </div>
     </article>
@@ -2571,16 +2518,20 @@ function kcAttach(v, path){
        concept sketch share the one project name, so the generic
        lightbox groups them: opening any tile in the section lands
        on that tile's own slide, and Prev / Next (and the filmstrip)
-       steps through all four. The videos play MUTED (silent:true,
-       the same treatment as the Interceptor below), view-only — no
-       download control, like every slide on the page. KA-CHUNK: the
-       60-second grayscale VW-bus walking mech. Blundr Bus: the
-       twin-stack steam tractor pulled out of smoke (H.264 transcode
-       of Kevin's HEVC original, audio stripped — the clip is silent
-       everywhere on the site). Hubless bike: the hubless-wheel
-       concept motorcycle painting. Globe sketch: the black-and-white
-       concept drawing of a car on a rotating road ring around a
-       globe, annotated in Kevin's hand. */
+       steps through all four. The gallery grid displays only the
+       three clips (Kevin's direction); the Globe Racer sketch is
+       the lightbox-only fourth piece — not a grid tile, reached
+       by Next / Previous in the lightbox, same pattern as the
+       Crusher's lightbox-only datasheet. The videos play MUTED
+       (silent:true, the same treatment as the Interceptor below),
+       view-only — no download control, like every slide on the
+       page. KA-CHUNK: the 60-second grayscale VW-bus walking mech.
+       Blundr Bus: the twin-stack steam tractor pulled out of smoke
+       (H.264 transcode of Kevin's HEVC original, audio stripped —
+       the clip is silent everywhere on the site). Hubless bike:
+       the hubless-wheel concept motorcycle painting. Globe sketch:
+       the black-and-white concept drawing of a car on a rotating
+       road ring around a globe, annotated in Kevin's hand. */
     {src:'assets/kachunk-timelapse.mp4', type:'video', poster:'assets/kachunk-timelapse-poster.jpg', proj:'Process / Sketches / Misc.', view:'KA-CHUNK — painting time-lapse', alt:'KA-CHUNK — grayscale digital painting time-lapse: a VW bus rebuilt as a two-legged walking mech, painted from rough sketch to finished piece', silent:true},
     {src:'assets/blundr-bus-timelapse.mp4', type:'video', poster:'assets/blundr-bus-poster.jpg', proj:'Process / Sketches / Misc.', view:'Blundr Bus — painting time-lapse', alt:'Blundr Bus — grayscale digital painting time-lapse: a twin-stack steam tractor with BLUNDR BUS on its front medallion, painted out of smoke from rough block-in to finished piece', silent:true},
     {src:'assets/hubless-bike-timelapse.mp4', type:'video', poster:'assets/hubless-bike-poster.jpg', proj:'Process / Sketches / Misc.', view:'Hubless motorcycle — painting time-lapse', alt:'Hubless concept motorcycle — digital painting time-lapse: a hubless-wheel concept bike in black and white, painted from sketch to finished piece', silent:true},
@@ -4409,10 +4360,10 @@ function kcAttach(v, path){
      tile's own video slide, exactly like the Interceptor above:
      the full clip plays there MUTED (silent:true on its slides —
      see lbStartVideo), and because all four Process slides (the
-     three clips and the globe sketch still, wired by the generic
-     gallery wiring) share the one project name, Prev / Next steps
-     through the whole set of four from any of them. The gallery
-     loops stay muted, as they do now. */
+     three clips and the globe sketch still — the sketch is
+     lightbox-only, not a grid tile) share the one project name,
+     Prev / Next steps through the whole set of four from any of
+     them. The gallery loops stay muted, as they do now. */
   var timelapseFigure = document.getElementById('timelapseClipFigure');
   if(timelapseFigure){
     timelapseFigure.addEventListener('click', function(e){
@@ -4433,7 +4384,8 @@ function kcAttach(v, path){
      in the gallery each open the lightbox on their
      OWN slide of the Process group (the generic gallery wiring
      skips them — it only wires figures holding an <img>), and
-     from either one Prev / Next reaches the other two clips. */
+     from either one Prev / Next reaches the other clips and the
+     lightbox-only globe sketch. */
   var blundrFigure = document.getElementById('blundrClipFigure');
   if(blundrFigure){
     blundrFigure.addEventListener('click', function(e){
