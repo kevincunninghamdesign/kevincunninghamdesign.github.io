@@ -1411,6 +1411,21 @@ function kcAttach(v, path){
   .contact h3{font-family:"Michroma", "Barlow Condensed", sans-serif; font-size:clamp(17px, 2.7vw, 27px); text-transform:uppercase; font-weight:400; letter-spacing:.02em; line-height:1.25; margin:0 0 10px}
   .contact h3 em{font-style:normal; color:transparent; -webkit-text-stroke:1.2px rgba(255,255,255,.8)}
   .contact p{color:var(--muted); font-size:14px; line-height:1.5; max-width:520px; margin:0 0 18px}
+  /* Crest + copy block (Kevin's layout): the gold crest — the same
+     shield-gold artwork as the nameplate — sits LARGE at the top-left
+     of the card, and the headline + paragraph run NEXT TO it on the
+     right, the headline level with the top of the crest. The button
+     row and phone line below are untouched and still span the card.
+     EQUAL SPACE TOP AND BOTTOM (Kevin's direction): the block sits
+     flush in the card's flow — no upward shift — so the space above
+     the crest + copy is exactly the card's top padding, and (with
+     the phone line's stray bottom margin removed below) the space
+     under the phone line is exactly the same padding value. Top
+     and bottom of the card's content are balanced at every width. */
+  .contact-top{display:flex; align-items:flex-start; gap:clamp(16px, 2.2vw, 26px)}
+  .contact-crest{flex:0 0 auto; height:clamp(84px, 9.5vw, 106px); aspect-ratio:388 / 512}
+  .contact-crest img{display:block; width:100%; height:100%; filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+  .contact-copy{min-width:0}
   .contact-actions{display:flex; flex-wrap:wrap; gap:8px}
   /* Contact links (email pill, Résumé, LinkedIn, Instagram,
      ArtStation) match the headings: Michroma, regular weight —
@@ -1426,7 +1441,12 @@ function kcAttach(v, path){
   .contact-actions a:hover, .contact-actions button:hover{color:var(--yellow); border-color:rgba(255,255,0,.6)}
   .contact-actions .primary{background:#fff; color:#0a0a0b; border-color:#fff}
   .contact-actions .primary:hover{background:transparent; color:var(--yellow)}
-  .contact .phone{margin-top:14px; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  /* margin-bottom:0 — as a .contact p this line otherwise inherits
+     the 18px bottom margin meant for the copy paragraph, which
+     stacked on the card's bottom padding and left far more space
+     under the phone line than above the crest. Zeroed, the space
+     below it is the card padding alone — equal to the top. */
+  .contact .phone{margin-top:14px; margin-bottom:0; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
   .contact .phone b{color:#e8e8ea; font-weight:500}
 
   footer{padding:40px 0 44px; color:var(--muted2); font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; text-align:center; line-height:2}
@@ -2069,8 +2089,13 @@ function kcAttach(v, path){
       <p>Résumé &amp; links</p>
     </div>
     <div class="contact">
-      <h3>Let’s build <em>something real.</em></h3>
-      <p>Vehicle programs, collectibles, or worlds — if it starts as a sketch and ends as a machine, that’s the work. Email is fastest.</p>
+      <div class="contact-top">
+        <span class="contact-crest" aria-hidden="true"><img data-kc="assets/shield-gold.png" data-kc-eager alt="" loading="eager"></span>
+        <div class="contact-copy">
+          <h3>Let’s build <em>something real.</em></h3>
+          <p>Vehicle programs, collectibles, or worlds — if it starts as a sketch and ends as a machine, that’s the work. Email is fastest.</p>
+        </div>
+      </div>
       <div class="contact-actions">
         <a href="mailto:kevincu@muse.ai?subject=Portfolio%20inquiry" class="primary" id="emailLink">Email — kevincu@muse.ai</a>
         <a href="https://drive.google.com/file/d/1Bu6Jvl35d3A5dCeQ7XMOlcF2QJ5ITwER/view?usp=drivesdk" target="_blank" rel="noopener">Résumé <span aria-hidden="true">→</span></a>
@@ -2219,7 +2244,13 @@ function kcAttach(v, path){
      same head preloads: in the full-page capture they sat blank
      while lazy, exactly like the Globe tile did, and Kevin's
      photos must be visibly painted — full and uncropped — not
-     left to a lazy-load race. */
+     left to a lazy-load race.
+     The large gold crest in the CONTACT card joins the eager
+     set for the same reason: while lazy it rendered as an empty
+     bordered box in the card even though the identical artwork
+     painted fine in the nameplate. Its wrapper is the same
+     shield-gold.png.js already preloaded in the <head> for the
+     nameplate, so arming it at page load paints it too. */
   var eager = Array.prototype.slice.call(document.querySelectorAll('img[data-kc-eager]'));
   eager.forEach(arm);
   var rest = Array.prototype.slice.call(document.querySelectorAll('img[data-kc]')).filter(function(im){
