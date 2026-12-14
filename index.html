@@ -611,6 +611,29 @@ function kcAttach(v, path){
     transform:scale(1.1);
     transform-origin:50% 50%;
   }
+  /* The hero's one video slide (the Autonomous Pursuit Interceptor,
+     the hero's fifth project) gets the identical fit and resting
+     zoom as the image slides, so it sits in the rotation like the
+     other designs. */
+  .slide video{
+    width:100%; height:100%; object-fit:contain; display:block;
+    background:#000;
+    transform:scale(1.1);
+    transform-origin:50% 50%;
+  }
+  /* INTERCEPTOR EXCEPTION — the bike already fills its studio
+     frame edge to edge, so the standard resting zoom (1.10) and
+     the push-in (to 1.27) crop both wheels from the first frame
+     and crop them harder as the slide plays. This one slide sits
+     at scale 1 with NO push-in, so the whole bike fits for its
+     entire turn. Every other hero slide keeps the zoom exactly
+     as before. */
+  .slide.no-zoom video{
+    transform:none;
+  }
+  .slide.no-zoom.zooming video{
+    animation:none;
+  }
   /* AUTOMATIC PUSH-IN — the hero zoom. JS adds .zooming to a slide
      the moment it becomes the showing slide (and keeps it on the
      outgoing .leaving slide until its crossfade has finished, so
@@ -635,11 +658,15 @@ function kcAttach(v, path){
     animation:heroPushIn 8.4s linear both;
     will-change:transform;
   }
+  .slide.zooming video{
+    animation:heroPushIn 8.4s linear both;
+    will-change:transform;
+  }
   @keyframes heroPushIn{
     0%{transform:scale(1.1)}
     100%{transform:scale(1.27)}
   }
-  .hero.paused .slide.zooming img{animation-play-state:paused}
+  .hero.paused .slide.zooming img, .hero.paused .slide.zooming video{animation-play-state:paused}
   /* Project title swap — the hero text block fades out briefly while its
      kicker / title / sub / meta are replaced with the incoming project's,
      then fades back in, in sync with the slide crossfade. */
@@ -1059,7 +1086,7 @@ function kcAttach(v, path){
   .lb-stage video{
     position:relative;
     max-width:100%; max-height:100%; width:100%; height:100%;
-    aspect-ratio:auto; object-fit:contain; display:block; border-radius:10px; border:1px solid var(--line);
+    aspect-ratio:auto; object-fit:contain; display:block; border-radius:20px; border:1px solid var(--line);
     background:#000; cursor:pointer;
   }
   .lb-stage video[hidden]{display:none !important}
@@ -1083,7 +1110,7 @@ function kcAttach(v, path){
     max-width:100%; max-height:100%;
     aspect-ratio:auto;
     object-fit:contain;
-    border:1px solid var(--line); border-radius:10px;
+    border:1px solid var(--line); border-radius:20px;
   }
   /* No Play gate (Kevin's call): a lightbox video slide AUTOPLAYS
      the moment it opens — there is no big Play button over the
@@ -1216,7 +1243,7 @@ function kcAttach(v, path){
      allows without ever being cropped. */
   .lb-stage img{
     max-width:100%; max-height:100%; width:auto; height:auto;
-    object-fit:contain; display:block; border-radius:10px; border:1px solid var(--line);
+    object-fit:contain; display:block; border-radius:20px; border:1px solid var(--line);
     background:#000;
   }
   /* Lightbox swipe — the photo follows the finger (JS sets
@@ -1291,7 +1318,7 @@ function kcAttach(v, path){
   .lb-filmstrip{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:640px}
   .lb-filmstrip .fst{
     position:relative; width:58px; height:38px; min-width:58px; min-height:38px; padding:0;
-    border-radius:9px; overflow:hidden; border:1px solid var(--line-strong);
+    border-radius:12px; overflow:hidden; border:1px solid var(--line-strong);
     background:#000; opacity:.5; cursor:pointer;
     transition:scale .55s var(--spring-bounce), opacity .35s var(--spring-press), border-color .35s var(--spring-press), transform .55s var(--spring-bounce);
   }
@@ -1610,7 +1637,7 @@ function kcAttach(v, path){
 
   @media (prefers-reduced-motion: reduce){
     .slide-inner{animation:none !important; transform:none}
-    .hero .slide img{transform:none !important; animation:none !important}
+    .hero .slide img, .hero .slide video{transform:none !important; animation:none !important}
     .slide{transition:opacity .3s ease}
     html{scroll-behavior:auto}
     .js-anim .hero-kicker, .js-anim .hero-title, .js-anim .hero-sub,
@@ -1628,6 +1655,161 @@ function kcAttach(v, path){
     .lb-filmstrip .fst{transition:none}
     .lightbox:not([hidden]), .lightbox.lb-closing{animation:none !important}
   }
+
+  /* ---------- Process gallery — rounded corners + portrait fit
+     (Kevin, Dec 12, 2026) ----------
+     The Globe Racer sketch in the lightbox (Kevin's screenshot)
+     carries big rounded corners — 20px, above — because an <img>
+     shrink-wraps its own picture, so its border-radius hugs the
+     artwork. The other pieces in this gallery now get the same
+     treatment in both places they appear:
+       · GRID: the Process tiles (main + both side figures) and the
+         media inside them carry the same 20px radius with the
+         tiles' overflow:hidden clipping, so every video and image
+         in the section rounds like the sketch.
+       · LIGHTBOX: the generic lightbox's video element used to be
+         forced to the stage's full 100% × 100% box with the picture
+         letterboxed INSIDE it, so the radius and border wrapped an
+         invisible black rectangle and the picture's own corners
+         stayed square. The video now shrink-wraps its picture
+         exactly like the image does (auto size, capped at the
+         stage on both axes, aspect-ratio set per slide from the
+         file's real dimensions — see vratio in GALLERY and the
+         loadedmetadata fallback in JS), so its 20px radius and
+         border hug the moving picture itself. Scoped to #lightbox:
+         the CAT and Honda lightboxes keep their tuned sizing. */
+  .gal.process-gal .main, .gal.process-gal .side figure{border-radius:20px}
+  .gal.process-gal .main video, .gal.process-gal .main img,
+  .gal.process-gal .side figure video, .gal.process-gal .side figure img{border-radius:20px}
+  #lightbox .lb-stage video{width:auto; height:auto; max-width:100%; max-height:100%}
+  /* PORTRAIT VIDEOS MAXIMIZE THE PHONE (Kevin's fix): KA-CHUNK
+     (698×1080) and Blundr Bus (720×1080) are PORTRAIT clips, but
+     the gallery squeezed them into the shared landscape strips
+     (16/10 main, 16/8.6 side), so on an iPhone in portrait they
+     played as short wide bands showing a cropped middle slice.
+     In the stacked phone layout each now takes its native
+     portrait aspect at the full column width — KA-CHUNK as the
+     tall main tile, Blundr Bus as a tall side tile — so both fill
+     the screen width and stand at their full height, uncropped
+     (the aspect matches the file, so cover has nothing to crop).
+     The hubless bike clip is landscape and keeps its strip.
+     Desktop keeps the standard shared layout untouched. */
+  @media (max-width:720px){
+    .gal.process-gal .main.is-video .video-wrap{flex:none}
+    #timelapseClipFigure video{aspect-ratio:698/1080; height:auto; max-height:82svh}
+    .gal.process-gal .side.timelapse-side.process-side{grid-template-rows:auto auto}
+    .gal .side.timelapse-side figure#blundrClipFigure video{aspect-ratio:720/1080; height:auto; max-height:82svh}
+  }
+  /* PORTRAIT VIDEO IN THE LIGHTBOX (Kevin's fix): while a portrait
+     clip is the live slide (.lb-portrait, set in lbShowNow), a
+     portrait phone gives the stage back the space the bottom
+     block normally reserves — tighter gaps, smaller filmstrip
+     thumbs, and the caption held to two lines — so the portrait
+     frame stands as tall (and therefore as wide) as the screen
+     allows instead of shrinking to fit under the full chrome.
+     The controls themselves are unchanged and still fade as one
+     group; landscape slides and desktop are untouched. */
+  @media (max-width:640px) and (orientation:portrait){
+    .lightbox.lb-portrait .lb-stage{padding:6px 8px}
+    .lightbox.lb-portrait .lb-bottom{gap:6px; padding-top:2px}
+    .lightbox.lb-portrait .lb-filmstrip .fst{width:44px; height:29px; min-width:44px; min-height:29px}
+    .lightbox.lb-portrait .lb-caption{
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }
+  }
+
+  /* ---------- Process animations — FULL SCREEN when the controls
+     fade out (Kevin's direction) ----------
+     The Process / Sketches / Misc. animations (KA-CHUNK, Blundr Bus
+     and the hubless bike — every video slide in the generic
+     lightbox, #lightbox.video-live) used to stay boxed between the
+     title bar and the bottom controls even after those controls
+     had faded away: the chrome faded on opacity only, but .lb-top
+     and .lb-bottom stayed IN FLOW, so the space they occupied was
+     reserved forever and the picture could never use it.
+     Now, for a video slide only:
+       · .lb-top and .lb-bottom become overlays (absolute, top /
+         bottom of the lightbox) instead of flow rows, and the
+         stage becomes the full-lightbox layer underneath them
+         (absolute, inset:0).
+       · While the chrome is VISIBLE (.chrome-on) the stage keeps
+         the old fit exactly: its top / bottom padding equals the
+         measured heights of the title bar and the bottom block
+         (--lb-top-h / --lb-bottom-h, measured in JS by
+         syncLbInsets — the play bar, filmstrip, buttons and
+         caption are all inside those heights, so nothing overlaps
+         the picture while the controls are up, exactly as before).
+       · When the chrome FADES OUT (the idle timer in wireChrome
+         removes .chrome-on after ~2.5s) that padding animates
+         away to a bare safe-area inset, so the stage's content
+         box becomes essentially the whole screen and the video —
+         still object-fit:contain, still shrink-wrapped to its own
+         aspect (see #lightbox .lb-stage video above), never
+         cropped — scales up to the largest size that fits the
+         full screen. That is the "where possible" limit: a
+         landscape clip on a portrait phone is width-bound and a
+         portrait clip on a wide desktop is height-bound, but in
+         every case the faded state is the maximum contain size
+         the screen allows.
+       · Any tap / move / press brings the chrome back
+         (.chrome-on returns) and the same padding transition
+         shrinks the video smoothly back between the controls —
+         no snap in either direction. The padding transition uses
+         the page's own Apple ease curve and runs a touch longer
+         than the chrome's .45s opacity fade, so the picture is
+         already growing as the controls disappear and settles
+         just after they are gone.
+     Still slides are untouched: without .video-live the lightbox
+     keeps its in-flow title / stage / controls layout exactly as
+     Kevin fixed it before. The SPAR and Honda lightboxes are
+     untouched too — this rule is scoped to #lightbox, the box
+     the Process gallery opens. */
+  #lightbox.video-live .lb-top,
+  #lightbox.video-live .lb-bottom{
+    position:absolute; left:0; right:0; z-index:6;
+  }
+  #lightbox.video-live .lb-top{top:0}
+  #lightbox.video-live .lb-bottom{bottom:0}
+  /* A whisper of scrim behind the overlay chrome only — it lives
+     on the chrome elements themselves, so it fades in and out
+     with them (their opacity is the chrome group's), and it only
+     matters during the brief crossfade while the shrinking /
+     growing picture passes underneath. At rest with the chrome
+     up, the picture sits clear of both bars (see the padding
+     below), so the scrim sits over the lightbox's own black. */
+  #lightbox.video-live .lb-top{
+    background:linear-gradient(to bottom, rgba(4,4,5,.66) 0%, rgba(4,4,5,0) 100%);
+  }
+  #lightbox.video-live .lb-bottom{
+    background:linear-gradient(to top, rgba(4,4,5,.66) 0%, rgba(4,4,5,0) 100%);
+  }
+  #lightbox.video-live .lb-stage{
+    position:absolute; inset:0; flex:none;
+    padding:8px;
+    transition:padding .65s cubic-bezier(.32,.72,0,1);
+  }
+  #lightbox.video-live.chrome-on .lb-stage{
+    padding-top:calc(var(--lb-top-h, 74px) + 8px);
+    padding-bottom:calc(var(--lb-bottom-h, 196px) + 8px);
+    padding-left:clamp(10px, 3vw, 28px);
+    padding-right:clamp(10px, 3vw, 28px);
+  }
+  #lightbox.video-live:not(.chrome-on) .lb-stage{
+    padding-top:max(8px, env(safe-area-inset-top, 0px));
+    padding-bottom:max(8px, env(safe-area-inset-bottom, 0px));
+    padding-left:8px; padding-right:8px;
+  }
+  /* Portrait clips in the faded state: the compact-chrome stage
+     padding from the .lb-portrait phone rule above (6px 8px) is
+     in the same spirit as the faded padding here — keep the
+     faded state at least as tight, so a portrait clip never
+     shrinks when this block's rules take over. */
+  @media (max-width:640px) and (orientation:portrait){
+    #lightbox.video-live:not(.chrome-on) .lb-stage{padding:6px 8px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #lightbox.video-live .lb-stage{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -1643,11 +1825,15 @@ function kcAttach(v, path){
   </nav>
 </div>
 
-<!-- ============ HERO — four-project rotation: Samsung STAR first,
-     Honda Orion Transporter second, then SPAR (3 images) and SPAR X2
-     (3 images), looping. The on-screen title block swaps to match
-     whichever project is playing. ============ -->
-<header class="hero" id="hero" aria-label="Portfolio hero — rotating through four projects: Samsung STAR, Honda Orion Transporter, SPAR and SPAR X2">
+<!-- ============ HERO — five-project rotation: Samsung STAR first,
+     Honda Orion Transporter second, then SPAR (3 images), SPAR X2
+     (3 images), and the Autonomous Pursuit Interceptor last — its
+     studio video as a single slide. The Interceptor lives on this
+     landing hero ONLY (Kevin's direction): it has no Selected Work
+     gallery entry and no lightbox entry anywhere else on the page.
+     The on-screen title block swaps to match whichever project is
+     playing. ============ -->
+<header class="hero" id="hero" aria-label="Portfolio hero — rotating through five projects: Samsung STAR, Honda Orion Transporter, SPAR, SPAR X2 and Autonomous Pursuit Interceptor">
   <div class="slides" id="slides">
     <div class="slide active" data-i="0">
       <div class="slide-inner"><img data-kc="assets/star-a.jpg" alt="Samsung STAR autonomous ground vehicle — clean side view" fetchpriority="high"></div>
@@ -1685,6 +1871,9 @@ function kcAttach(v, path){
     <div class="slide" data-i="11">
       <div class="slide-inner"><img data-kc="assets/spar-c.jpg" alt="SPAR X2 Hybrid UTV — open equipment bay" loading="lazy"></div>
     </div>
+    <div class="slide no-zoom" data-i="12">
+      <div class="slide-inner"><video id="heroInterceptorClip" data-kc="assets/interceptor-studio.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/interceptor-studio-poster.jpg" aria-label="Autonomous Pursuit Interceptor — autonomous police motorcycle, gyroscopic self-balancing, fully electric, two-wheel drive, powered by high-capacity supercapacitors, no batteries, fully reactive suspension — in profile in a white studio, wheels turning before a motion-blur surge"></video></div>
+    </div>
   </div>
   <div class="hero-shade"></div>
 
@@ -1693,7 +1882,7 @@ function kcAttach(v, path){
     <h1 class="hero-title">Samsung <span>STAR UGV</span></h1>
     <div class="hero-meta">
       <span>Role <b>VP of Design, Hiero Tech</b></span>
-      <span>Hero <b>4 projects, rotating</b></span>
+      <span>Hero <b>5 projects, rotating</b></span>
     </div>
   </div>
 
@@ -1708,8 +1897,8 @@ function kcAttach(v, path){
       <p>Autonomous platforms, production vehicles, and collectible systems — concept through engineering sample.</p>
     </div>
     <div class="filterbar" role="group" aria-label="Filter selected work by category">
-      <button type="button" class="fpill is-active" data-filter="all" aria-pressed="true">All Work (09)</button>
-      <button type="button" class="fpill" data-filter="vehicles" aria-pressed="false">Autonomous &amp; Vehicles (05)</button>
+      <button type="button" class="fpill is-active" data-filter="all" aria-pressed="true">All Work (08)</button>
+      <button type="button" class="fpill" data-filter="vehicles" aria-pressed="false">Autonomous &amp; Vehicles (04)</button>
       <button type="button" class="fpill" data-filter="toys" aria-pressed="false">Toys &amp; Collectibles (04)</button>
     </div>
 
@@ -1904,45 +2093,12 @@ function kcAttach(v, path){
       </div>
     </article>
 
-    <!-- 09 AUTONOMOUS PURSUIT INTERCEPTOR — autonomous police
-         motorcycle concept, gyroscopic self-balancing, fully
-         electric, two-wheel drive, shown in profile in a white
-         studio. The gallery shows just "09" and the title —
-         nothing else (Kevin's direction): no description line, no
-         spec sheet on the tile. The 2K clip loops muted below the
-         title, and the tile IS selectable like the other gallery
-         animations: clicking it opens the lightbox, which holds
-         ONLY the clip, playing with NO SOUND — muted always, its
-         soundtrack never plays (the music doesn't fit a police
-         bike). NO SPEC SHEET anywhere on this item (Kevin killed
-         it entirely): no panel in the gallery, no overlay in the
-         lightbox — nothing ever overlaps the motorcycle. The
-         poster is a frame taken from the clip itself. -->
-    <article class="proj" data-cat="vehicles">
-      <div class="proj-head">
-        <span class="num">09</span><h3>Autonomous Pursuit Interceptor</h3><span class="cat">Autonomous Vehicle</span>
-      </div>
-      <p class="line"><strong>Autonomous police interceptor</strong> — a gyroscopically self-balancing, fully electric two-wheel pursuit motorcycle: two-wheel drive, supercapacitor power, and a fully reactive suspension that can hop curbs and obstacles in pursuit.</p>
-      <div class="gal single">
-        <div class="main is-video" id="interceptorClipFigure" data-poster="assets/display/interceptor-studio-poster.jpg">
-          <div class="video-wrap" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Autonomous Pursuit Interceptor video in a lightbox">
-            <video id="interceptorClip" data-kc="assets/interceptor-studio.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/interceptor-studio-poster.jpg" aria-label="Autonomous Pursuit Interceptor — autonomous police motorcycle, gyroscopic self-balancing, fully electric, two-wheel drive, powered by high-capacity supercapacitors, no batteries, fully reactive suspension — in profile in a white studio, wheels turning before a motion-blur surge">
-            </video>
-          </div>
-          <!-- No player controls in the gallery — the clip just
-               plays clean. Controls live in the lightbox. -->
-        </div>
-      </div>
-    </article>
-
-
-
     <!-- PROCESS / SKETCHES / MISC. — Kevin's process work in one
          section (renamed from "Process — Time-lapse" at Kevin's
          direction, so it can hold sketches and renderings alongside
          the time-lapses and show how the work gets thought through).
-         It sits at the bottom of the vehicle gallery, immediately
-         BEFORE item 09. The gallery displays THREE pieces only, in
+         It sits at the bottom of the Selected Work gallery. The
+         gallery displays THREE pieces only, in
          the standard layout like every other project (Kevin's
          direction): the grayscale "KA-CHUNK" VW-bus walking mech
          time-lapse as the one large main tile on the left — painted
@@ -1958,7 +2114,7 @@ function kcAttach(v, path){
          FOUR pieces total: the lightbox holds all four — clicking
          any tile opens the lightbox on that tile's own slide, and
          Prev / Next steps through all four, the videos playing
-         muted (silent:true — same treatment as item 09). The
+         muted (silent:true). The
          fourth piece, the Globe Racer concept sketch, is
          lightbox-only: not a grid tile anymore, reached by Next /
          Previous in the lightbox — the same pattern as the
@@ -2273,32 +2429,39 @@ function kcAttach(v, path){
     else if(t.classList.contains('w')){ t.style.animation = 'none'; }
   });
 
-  /* Landing hero — a four-project rotation, in Kevin's order:
+  /* Landing hero — a five-project rotation, in Kevin's order:
      1) Samsung STAR (its three views, with the slightly faster,
      stronger pans), 2) Honda Orion Transporter (three images), 3) SPAR
-     (three images), 4) SPAR X2 (three images) — then it loops.
+     (three images), 4) SPAR X2 (three images), 5) Autonomous Pursuit
+     Interceptor (one slide — its studio video, playing muted) —
+     then it loops. The Interceptor appears on this landing hero
+     and nowhere else on the page.
      Every slide gets the same clear turn (DURATION); project
      changes are a plain crossfade, and the
      on-screen title block (kicker / title / sub / meta) swaps to the
      incoming project's text in sync with the change. */
-  var PROJ_STARTS = [0, 3, 6, 9];
+  var PROJ_STARTS = [0, 3, 6, 9, 12];
   var HERO_PROJECTS = [
     { kicker:'Hiero Tech &nbsp;·&nbsp; Samsung Techwin',
       title:'Samsung <span>STAR UGV</span>',
       sub:'<strong>Vehicles. Collectibles. Worlds.</strong> — led by the STAR: an autonomous ground vehicle taken from concept through to a working program.',
-      meta:'<span>Role <b>VP of Design, Hiero Tech</b></span><span>Hero <b>4 projects, rotating</b></span>' },
+      meta:'<span>Role <b>VP of Design, Hiero Tech</b></span><span>Hero <b>5 projects, rotating</b></span>' },
     { kicker:'Honda &nbsp;·&nbsp; Concept Vehicle',
       title:'Honda Orion <span>Transporter</span>',
       sub:'A concept transporter for Honda — a wet-track orbit animation and lake bed stills, designed as one machine.',
-      meta:'<span>Type <b>Concept Vehicle</b></span><span>Hero <b>Project 02 / 04</b></span>' },
+      meta:'<span>Type <b>Concept Vehicle</b></span><span>Hero <b>Project 02 / 05</b></span>' },
     { kicker:'Caterpillar &nbsp;·&nbsp; UGV',
       title:'SPAR <span>CAT UGV</span>',
       sub:'<strong>Tracked unmanned ground vehicle</strong> — drivetrain kinematics, chassis protection, and a hard industrial form language.',
-      meta:'<span>Type <b>Caterpillar UGV</b></span><span>Hero <b>Project 03 / 04</b></span>' },
+      meta:'<span>Type <b>Caterpillar UGV</b></span><span>Hero <b>Project 03 / 05</b></span>' },
     { kicker:'Hybrid UTV &nbsp;·&nbsp; Concept',
       title:'SPAR X2 <span>Hybrid UTV</span>',
       sub:'<strong>Hybrid UTV concept</strong> — hybrid powertrain packaging, a tactical stance, and an integrated sensor and equipment bay architecture.',
-      meta:'<span>Type <b>Vehicle</b></span><span>Hero <b>Project 04 / 04</b></span>' }
+      meta:'<span>Type <b>Vehicle</b></span><span>Hero <b>Project 04 / 05</b></span>' },
+    { kicker:'Autonomous &nbsp;·&nbsp; Pursuit Motorcycle',
+      title:'Autonomous Pursuit <span>Interceptor</span>',
+      sub:'<strong>Autonomous police interceptor</strong> — a gyroscopically self-balancing, fully electric two-wheel pursuit motorcycle: two-wheel drive, supercapacitor power, and a fully reactive suspension that can hop curbs and obstacles in pursuit.',
+      meta:'<span>Type <b>Autonomous Vehicle</b></span><span>Hero <b>Project 05 / 05</b></span>' }
   ];
   var DURATION = 6200;
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
@@ -2392,6 +2555,33 @@ function kcAttach(v, path){
     if(slideEl._leaveT){ clearTimeout(slideEl._leaveT); slideEl._leaveT = null; }
     slideEl.classList.remove('leaving');
   }
+  /* The Interceptor's hero slide is its studio VIDEO — the piece
+     lives on the landing hero only, as the rotation's fifth
+     project. The clip plays muted and looping only while its own
+     slide is the showing one and the hero is running; on every
+     other slide it stays paused on its poster frame. The file
+     attaches the first time the slide comes up, so page open
+     stays as light as it was with four projects. */
+  var heroInterceptorClip = document.getElementById('heroInterceptorClip');
+  function syncHeroInterceptor(){
+    if(!heroInterceptorClip) return;
+    var idx = slides.length - 1;
+    var on = !reduced && playing && current === idx && !hero.classList.contains('paused');
+    if(on){
+      heroInterceptorClip.muted = true;
+      if(!heroInterceptorClip.getAttribute('src')){
+        kcAttach(heroInterceptorClip, heroInterceptorClip.getAttribute('data-kc')).then(function(){
+          if(current === slides.length - 1 && playing && !hero.classList.contains('paused')){
+            var p0 = heroInterceptorClip.play(); if(p0 && p0.catch) p0.catch(function(){});
+          }
+        });
+        return;
+      }
+      var p = heroInterceptorClip.play(); if(p && p.catch) p.catch(function(){});
+    } else {
+      heroInterceptorClip.pause();
+    }
+  }
   function show(i, user){
     var prevSlide = slides[current];
     current = (i + slides.length) % slides.length;
@@ -2399,6 +2589,7 @@ function kcAttach(v, path){
     clearLeaving(slides[current]);
     if(prevSlide && prevSlide !== slides[current]){ markLeaving(prevSlide); releaseHeroZoom(prevSlide); }
     startHeroZoom(slides[current]);
+    syncHeroInterceptor();
     var p = projOf(current);
     thumbs.forEach(function(t, k){ t.classList.toggle('sel', k === current); });
     if(p !== heroProj){ heroProj = p; swapHeroText(p); }
@@ -2412,6 +2603,7 @@ function kcAttach(v, path){
   function setPlaying(p){
     playing = p;
     hero.classList.toggle('paused', !playing);
+    syncHeroInterceptor();
     restartTimer();
   }
 
@@ -2523,7 +2715,7 @@ function kcAttach(v, path){
        the lightbox-only fourth piece — not a grid tile, reached
        by Next / Previous in the lightbox, same pattern as the
        Crusher's lightbox-only datasheet. The videos play MUTED
-       (silent:true, the same treatment as the Interceptor below),
+       (silent:true),
        view-only — no download control, like every slide on the
        page. KA-CHUNK: the 60-second grayscale VW-bus walking mech.
        Blundr Bus: the twin-stack steam tractor pulled out of smoke
@@ -2532,20 +2724,10 @@ function kcAttach(v, path){
        the hubless-wheel concept motorcycle painting. Globe sketch:
        the black-and-white concept drawing of a car on a rotating
        road ring around a globe, annotated in Kevin's hand. */
-    {src:'assets/kachunk-timelapse.mp4', type:'video', poster:'assets/kachunk-timelapse-poster.jpg', proj:'Process / Sketches / Misc.', view:'KA-CHUNK — painting time-lapse', alt:'KA-CHUNK — grayscale digital painting time-lapse: a VW bus rebuilt as a two-legged walking mech, painted from rough sketch to finished piece', silent:true},
-    {src:'assets/blundr-bus-timelapse.mp4', type:'video', poster:'assets/blundr-bus-poster.jpg', proj:'Process / Sketches / Misc.', view:'Blundr Bus — painting time-lapse', alt:'Blundr Bus — grayscale digital painting time-lapse: a twin-stack steam tractor with BLUNDR BUS on its front medallion, painted out of smoke from rough block-in to finished piece', silent:true},
-    {src:'assets/hubless-bike-timelapse.mp4', type:'video', poster:'assets/hubless-bike-poster.jpg', proj:'Process / Sketches / Misc.', view:'Hubless motorcycle — painting time-lapse', alt:'Hubless concept motorcycle — digital painting time-lapse: a hubless-wheel concept bike in black and white, painted from sketch to finished piece', silent:true},
+    {src:'assets/kachunk-timelapse.mp4', type:'video', poster:'assets/kachunk-timelapse-poster.jpg', proj:'Process / Sketches / Misc.', view:'KA-CHUNK — painting time-lapse', alt:'KA-CHUNK — grayscale digital painting time-lapse: a VW bus rebuilt as a two-legged walking mech, painted from rough sketch to finished piece', silent:true, vratio:'698/1080', portrait:true},
+    {src:'assets/blundr-bus-timelapse.mp4', type:'video', poster:'assets/blundr-bus-poster.jpg', proj:'Process / Sketches / Misc.', view:'Blundr Bus — painting time-lapse', alt:'Blundr Bus — grayscale digital painting time-lapse: a twin-stack steam tractor with BLUNDR BUS on its front medallion, painted out of smoke from rough block-in to finished piece', silent:true, vratio:'720/1080', portrait:true},
+    {src:'assets/hubless-bike-timelapse.mp4', type:'video', poster:'assets/hubless-bike-poster.jpg', proj:'Process / Sketches / Misc.', view:'Hubless motorcycle — painting time-lapse', alt:'Hubless concept motorcycle — digital painting time-lapse: a hubless-wheel concept bike in black and white, painted from sketch to finished piece', silent:true, vratio:'1072/704'},
     {src:'assets/globe-sketch.jpg', proj:'Process / Sketches / Misc.', view:'Globe Racer — concept sketch', alt:'Globe Racer concept sketch — black-and-white drawing of a car riding a rotating road ring around a globe, framed by a laurel wreath, with handwritten callouts: Road rotates, Globe rotates, Car, Road on fire from CA'},
-    /* Autonomous Pursuit Interceptor — 1 (video, SILENT): the 2K
-       studio profile clip IS a slide in this set under its own
-       project name, so the gallery tile opens the generic lightbox
-       on it like the other animations — but this one plays MUTED
-       always (silent:true — its soundtrack never plays anywhere
-       on the site; lbStartVideo honors the flag). The lightbox
-       holds ONLY the silent looping video: no spec sheet, no
-       overlay panel anywhere on this item (Kevin killed the spec
-       sheet entirely — it must never overlap the motorcycle). */
-    {src:'assets/interceptor-studio.mp4', type:'video', poster:'assets/interceptor-studio-poster.jpg', proj:'Autonomous Pursuit Interceptor', view:'Studio profile — video', alt:'Autonomous Pursuit Interceptor — autonomous police motorcycle in profile in a white studio, wheels turning before a motion-blur surge', silent:true}
   ];
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImg');
@@ -2562,6 +2744,38 @@ function kcAttach(v, path){
   var lbStripBtns = [];
   var lbPrevBtn = document.getElementById('lbPrev');
   var lbNextBtn = document.getElementById('lbNext');
+
+  /* ---------- Process animations — full screen on chrome fade ----------
+     Measure the title bar and the bottom block and publish their
+     heights as --lb-top-h / --lb-bottom-h on #lightbox. The CSS
+     above uses them as the stage's padding while the chrome is
+     visible (.chrome-on), so a video slide sits exactly between
+     the controls as before; when the chrome fades, the padding
+     animates to a bare inset and the same video scales up to fill
+     the screen. The bottom block's height is not fixed — the play
+     bar fades in per slide, the caption wraps to a different
+     number of lines per slide, the filmstrip wraps on narrow
+     screens — so the measurement is kept live three ways: a
+     ResizeObserver on both bars (catches the play bar appearing,
+     caption / strip reflow, rotation), an explicit call on every
+     slide change (lbShowNow / lbOpen below), and a window resize
+     listener. Still slides never read the variables (their CSS
+     is unchanged), so measuring unconditionally is harmless. */
+  function syncLbInsets(){
+    if(!lightbox) return;
+    var top = lightbox.querySelector('.lb-top');
+    var bottom = lightbox.querySelector('.lb-bottom');
+    if(top && top.offsetHeight) lightbox.style.setProperty('--lb-top-h', top.offsetHeight + 'px');
+    if(bottom && bottom.offsetHeight) lightbox.style.setProperty('--lb-bottom-h', bottom.offsetHeight + 'px');
+  }
+  if(window.ResizeObserver){
+    var lbInsetsRO = new ResizeObserver(function(){ syncLbInsets(); });
+    var lbTopEl = lightbox.querySelector('.lb-top');
+    var lbBottomEl = lightbox.querySelector('.lb-bottom');
+    if(lbTopEl) lbInsetsRO.observe(lbTopEl);
+    if(lbBottomEl) lbInsetsRO.observe(lbBottomEl);
+  }
+  window.addEventListener('resize', function(){ if(lightbox && !lightbox.hidden) syncLbInsets(); });
 
   /* Re-run a lightbox entrance animation from scratch — called on every open
      and every slide change, iPad Safari included: remove the class, force a
@@ -2890,7 +3104,7 @@ function kcAttach(v, path){
       fadeShow(lbBar);
       return;
     }
-    /* Silent slide (Autonomous Pursuit Interceptor): this clip
+    /* Silent slide (the Process time-lapses): this clip
        plays MUTED, always — its soundtrack never plays on the
        site. The muted state is (re)set on the element immediately
        before the play, so no path — autoplay, the play bar, a tap
@@ -2934,7 +3148,9 @@ function kcAttach(v, path){
   }
   function lbStopVideo(){
     lbVid.pause();
+    lbVid.style.aspectRatio = '';
     lightbox.classList.remove('video-live');
+    lightbox.classList.remove('lb-portrait');
     if(lbVid.getAttribute('src')){
       lbVid.removeAttribute('src');
       lbVid.preload = 'none';
@@ -2972,6 +3188,14 @@ function kcAttach(v, path){
       lbImg.style.display = 'none';
       lbVid.hidden = false;
       lbVidSrc = item.src;
+      /* Shrink-wrap the video element to the picture's own aspect
+         (set from the file's real dimensions) so the lightbox
+         frame — border and 20px rounded corners — hugs the moving
+         picture like it does for a still, and a portrait clip
+         (.lb-portrait) gets the compact-chrome stage sizing that
+         lets it stand as large as a portrait phone allows. */
+      lbVid.style.aspectRatio = item.vratio ? item.vratio.replace('/', ' / ') : '';
+      lightbox.classList.toggle('lb-portrait', !!item.portrait);
       if(item.poster) kcSetPoster(lbVid, item.poster);
       lbStartVideo();
     } else {
@@ -2989,6 +3213,14 @@ function kcAttach(v, path){
     lbView.textContent = item.view;
     lbSplitCaption(lbCaption, item.alt);
     lbStripBtns.forEach(function(d, k){ d.classList.toggle('on', k === lbPos); });
+    /* The caption / play bar for this slide can change the bottom
+       block's height — re-measure on the next frame (after the
+       caption text and the bar's fadeShow have landed) so the
+       chrome-visible stage padding fits this slide exactly. The
+       ResizeObserver above catches the rest, this covers the
+       swap itself even where RO delivery lags a frame. */
+    if(window.requestAnimationFrame) requestAnimationFrame(function(){ syncLbInsets(); });
+    else syncLbInsets();
     var multi = lbGroup.length > 1;
     lbPrevBtn.hidden = !multi;
     lbNextBtn.hidden = !multi;
@@ -3021,6 +3253,10 @@ function kcAttach(v, path){
        animation loading (lbShow above); the box simply fades in and
        the chrome fades up with it. */
     chromeShow(lightbox);
+    /* Measure the chrome for the full-screen-on-fade padding (see
+       syncLbInsets above) once the box is laid out. */
+    if(window.requestAnimationFrame) requestAnimationFrame(function(){ syncLbInsets(); });
+    else syncLbInsets();
   }
   function lbCloseFn(){
     if(lightbox.hidden) return;
@@ -3042,6 +3278,14 @@ function kcAttach(v, path){
      to rely on the browser's native controls), and tapping the video
      itself toggles play/pause, like the CAT and Honda lightboxes. */
   wireClipBar(lbVid, lbBar, null);
+  /* Slides whose GALLERY entry carries no vratio (the Gunslinger
+     snow run) get their aspect from the file itself the moment its
+     metadata lands, so their frame shrink-wraps the picture too. */
+  lbVid.addEventListener('loadedmetadata', function(){
+    if(lbVid.videoWidth > 0 && lbVid.videoHeight > 0 && !lbVid.style.aspectRatio){
+      lbVid.style.aspectRatio = lbVid.videoWidth + ' / ' + lbVid.videoHeight;
+    }
+  });
   lbVid.addEventListener('click', function(){
     if(Date.now() - lbSwipeAt < 350) return; /* that tap was a swipe */
     if(!lbVidStarted){ lbStartVideo(); return; }
@@ -3158,7 +3402,6 @@ function kcAttach(v, path){
   var catClipV = document.getElementById('catClip');
   var gunClipV = document.getElementById('gunClip');
   var workClipV = document.getElementById('workClip');
-  var interceptorClipV = document.getElementById('interceptorClip');
   var timelapseClipV = document.getElementById('timelapseClip');
   var blundrClipV = document.getElementById('blundrClip');
   var bikeClipV = document.getElementById('bikeClip');
@@ -3166,7 +3409,6 @@ function kcAttach(v, path){
   var hondaInView = false;
   var gunInView = false;
   var workInView = false;
-  var interceptorInView = false;
   var timelapseInView = false;
   var blundrInView = false;
   var bikeInView = false;
@@ -3174,7 +3416,6 @@ function kcAttach(v, path){
   var hondaUserPaused = false; /* gallery has no play bar — set only if the watchdog parks the clip */
   var gunUserPaused = false;   /* gallery has no play bar — set only if the watchdog parks the clip */
   var workUserPaused = false;  /* gallery has no play bar — set only if the watchdog parks the clip */
-  var interceptorUserPaused = false; /* gallery has no play bar — set only if the watchdog parks the clip */
   var timelapseUserPaused = false;  /* gallery has no play bar — set only if the watchdog parks the clip */
   var blundrUserPaused = false;  /* gallery has no play bar — set only if the watchdog parks the clip */
   var bikeUserPaused = false;  /* gallery has no play bar — set only if the watchdog parks the clip */
@@ -3191,7 +3432,6 @@ function kcAttach(v, path){
   if(hondaClip) hondaClip.muted = true;
   if(gunClipV) gunClipV.muted = true;
   if(workClipV) workClipV.muted = true;
-  if(interceptorClipV) interceptorClipV.muted = true;
   if(timelapseClipV) timelapseClipV.muted = true;
   if(blundrClipV) blundrClipV.muted = true;
   if(bikeClipV) bikeClipV.muted = true;
@@ -3334,7 +3574,6 @@ function kcAttach(v, path){
   if(hondaClip) loopGuard(hondaClip, function(){ return hondaInView && !hondaUserPaused; });
   if(gunClipV) loopGuard(gunClipV, function(){ return gunInView && !gunUserPaused; });
   if(workClipV) loopGuard(workClipV, function(){ return workInView && !workUserPaused; });
-  if(interceptorClipV) loopGuard(interceptorClipV, function(){ return interceptorInView && !interceptorUserPaused; });
   if(timelapseClipV) loopGuard(timelapseClipV, function(){ return timelapseInView && !timelapseUserPaused; });
   if(blundrClipV) loopGuard(blundrClipV, function(){ return blundrInView && !blundrUserPaused; });
   if(bikeClipV) loopGuard(bikeClipV, function(){ return bikeInView && !bikeUserPaused; });
@@ -3353,7 +3592,7 @@ function kcAttach(v, path){
      other (or the hero) for bandwidth and the decoder. */
 
   if(reduced){
-    [catClipV, hondaClip, gunClipV, workClipV, interceptorClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){
+    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){
       if(!v) return;
       v.pause();
     });
@@ -3382,7 +3621,7 @@ function kcAttach(v, path){
         loadIO.unobserve(v);
       });
     }, {rootMargin: '600px 0px 600px 0px'});
-    [catClipV, hondaClip, gunClipV, workClipV, interceptorClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){ if(v) loadIO.observe(v); });
+    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){ if(v) loadIO.observe(v); });
     var clipIO = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         clipRatios.set(en.target, en.isIntersecting ? en.intersectionRatio : 0);
@@ -3390,7 +3629,6 @@ function kcAttach(v, path){
         if(en.target === hondaClip) hondaInView = en.isIntersecting;
         if(en.target === gunClipV) gunInView = en.isIntersecting;
         if(en.target === workClipV) workInView = en.isIntersecting;
-        if(en.target === interceptorClipV) interceptorInView = en.isIntersecting;
         if(en.target === timelapseClipV) timelapseInView = en.isIntersecting;
         if(en.target === blundrClipV) blundrInView = en.isIntersecting;
         if(en.target === bikeClipV) bikeInView = en.isIntersecting;
@@ -3401,12 +3639,11 @@ function kcAttach(v, path){
     if(hondaClip) clipIO.observe(hondaClip);
     if(gunClipV) clipIO.observe(gunClipV);
     if(workClipV) clipIO.observe(workClipV);
-    if(interceptorClipV) clipIO.observe(interceptorClipV);
     if(timelapseClipV) clipIO.observe(timelapseClipV);
     if(blundrClipV) clipIO.observe(blundrClipV);
     if(bikeClipV) clipIO.observe(bikeClipV);
   } else {
-    clipPlay(catClipV); clipPlay(hondaClip); clipPlay(gunClipV); clipPlay(workClipV); clipPlay(interceptorClipV); clipPlay(timelapseClipV); clipPlay(blundrClipV); clipPlay(bikeClipV);
+    clipPlay(catClipV); clipPlay(hondaClip); clipPlay(gunClipV); clipPlay(workClipV); clipPlay(timelapseClipV); clipPlay(blundrClipV); clipPlay(bikeClipV);
   }
 
   /* ---------- One clip at a time — the smoothness rule ----------
@@ -3428,7 +3665,6 @@ function kcAttach(v, path){
     if(v === catClipV) return catUserPaused;
     if(v === gunClipV) return gunUserPaused;
     if(v === workClipV) return workUserPaused;
-    if(v === interceptorClipV) return interceptorUserPaused;
     if(v === timelapseClipV) return timelapseUserPaused;
     if(v === blundrClipV) return blundrUserPaused;
     if(v === bikeClipV) return bikeUserPaused;
@@ -3436,7 +3672,7 @@ function kcAttach(v, path){
   }
   function evaluateClips(){
     if(reduced) return;
-    var cand = [catClipV, hondaClip, gunClipV, workClipV, interceptorClipV, timelapseClipV, blundrClipV, bikeClipV].filter(Boolean);
+    var cand = [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].filter(Boolean);
     var winner = null, best = 0;
     cand.forEach(function(v){
       var r = clipRatios.get(v) || 0;
@@ -3458,7 +3694,7 @@ function kcAttach(v, path){
     });
   }
   function pauseAllGalleryClips(){
-    [catClipV, hondaClip, gunClipV, workClipV, interceptorClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){ if(v) v.pause(); });
+    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){ if(v) v.pause(); });
   }
   function resumeGalleryClips(){ evaluateClips(); }
   /* Hold / release the STAR hero slideshow without touching Kevin's
@@ -3483,6 +3719,7 @@ function kcAttach(v, path){
       hero.classList.remove('paused');
       restartTimer();
     }
+    syncHeroInterceptor();
   }
   function heroHold(hold){
     if(hold === heroHeld) return;
@@ -3529,7 +3766,6 @@ function kcAttach(v, path){
       else if(v === hondaClip) hondaUserPaused = true;
       else if(v === gunClipV) gunUserPaused = true;
       else if(v === workClipV) workUserPaused = true;
-      else if(v === interceptorClipV) interceptorUserPaused = true;
       else if(v === timelapseClipV) timelapseUserPaused = true;
       else if(v === blundrClipV) blundrUserPaused = true;
       else if(v === bikeClipV) bikeUserPaused = true;
@@ -3540,7 +3776,6 @@ function kcAttach(v, path){
       {v: hondaClip, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return hondaInView && !hondaUserPaused && activeClip === hondaClip; }},
       {v: gunClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return gunInView && !gunUserPaused && activeClip === gunClipV; }},
       {v: workClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return workInView && !workUserPaused && activeClip === workClipV; }},
-      {v: interceptorClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return interceptorInView && !interceptorUserPaused && activeClip === interceptorClipV; }},
       {v: timelapseClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return timelapseInView && !timelapseUserPaused && activeClip === timelapseClipV; }},
       {v: blundrClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return blundrInView && !blundrUserPaused && activeClip === blundrClipV; }},
       {v: bikeClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return bikeInView && !bikeUserPaused && activeClip === bikeClipV; }}
@@ -4331,33 +4566,9 @@ function kcAttach(v, path){
       }
     });
   }
-  /* Autonomous Pursuit Interceptor gallery animation — clicking
-     the big main clip opens the generic lightbox directly on its
-     video slide, exactly like Gunslinger / SPAR / Honda open
-     theirs — with one difference that lives in the slide's flag:
-     the clip plays SILENT there (silent:true — its soundtrack
-     never plays; see lbStartVideo). The lightbox holds only the
-     silent looping video — no spec sheet, no overlay. The
-     gallery loop itself stays muted, as it does now. */
-  var interceptorFigure = document.getElementById('interceptorClipFigure');
-  if(interceptorFigure){
-    interceptorFigure.addEventListener('click', function(e){
-      if(e.target.closest && e.target.closest('.clip-bar')) return;
-      var idx = srcToIndex['assets/interceptor-studio.mp4'];
-      if(typeof idx === 'number') lbOpen(idx, 'assets/interceptor-studio-poster.jpg', interceptorFigure);
-    });
-    interceptorFigure.addEventListener('keydown', function(e){
-      if(e.target.closest && e.target.closest('.clip-bar')) return;
-      if(e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        var idx = srcToIndex['assets/interceptor-studio.mp4'];
-        if(typeof idx === 'number') lbOpen(idx, 'assets/interceptor-studio-poster.jpg', interceptorFigure);
-      }
-    });
-  }
   /* Process / Sketches / Misc. gallery animations — clicking a
      time-lapse tile opens the generic lightbox directly on that
-     tile's own video slide, exactly like the Interceptor above:
+     tile's own video slide, exactly like the other gallery animations:
      the full clip plays there MUTED (silent:true on its slides —
      see lbStartVideo), and because all four Process slides (the
      three clips and the globe sketch still — the sketch is
@@ -4634,7 +4845,7 @@ function kcAttach(v, path){
     predictSettle = setTimeout(function(){
       if(predicted) return;
       predicted = true;
-      [catClipV, hondaClip, gunClipV, workClipV, interceptorClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v, i){
+      [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v, i){
         setTimeout(function(){
           if(!v || anyLightboxOpen()) return;
           if(v.preload !== 'auto'){ v.preload = 'auto'; kcAttach(v, v.getAttribute('data-kc')); try{ v.load(); }catch(err){} }
