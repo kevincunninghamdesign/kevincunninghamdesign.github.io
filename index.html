@@ -57,7 +57,7 @@
    lazy order the page always used) and hand the element a blob URL built from
    the inline data. No binary asset is ever requested directly, so the page
    renders identically when only text files are hosted. ---------- */
-window.KC = { reg:{}, pending:{}, blobCache:{}, FILES:{"assets/bomber-a.jpg":"assets/bomber-a.jpg.js","assets/bomber-b.jpg":"assets/bomber-b.jpg.js","assets/bomber-c.jpg":"assets/bomber-c.jpg.js","assets/bomber-d.jpg":"assets/bomber-d.jpg.js","assets/bomber-e.jpg":"assets/bomber-e.jpg.js","assets/bomber-f.jpg":"assets/bomber-f.jpg.js","assets/cat-still-b.jpg":"assets/cat-still-b.jpg.js","assets/cat-ugv-new-poster.jpg":"assets/cat-ugv-new-poster.jpg.js","assets/cat-ugv-poster.jpg":"assets/cat-ugv-poster.jpg.js","assets/cat-ugv.mp4":"assets/cat-ugv.mp4.js","assets/crusher-a.jpg":"assets/crusher-a.jpg.js","assets/crusher-b.jpg":"assets/crusher-b.jpg.js","assets/crusher-c.jpg":"assets/crusher-c.jpg.js","assets/crusher-d.jpg":"assets/crusher-d.jpg.js","assets/demon.jpg":"assets/demon.jpg.js","assets/display/bomber-a.jpg":"assets/display/bomber-a.jpg.js","assets/display/bomber-b.jpg":"assets/display/bomber-b.jpg.js","assets/display/bomber-c.jpg":"assets/display/bomber-c.jpg.js","assets/display/bomber-d.jpg":"assets/display/bomber-d.jpg.js","assets/display/bomber-e.jpg":"assets/display/bomber-e.jpg.js","assets/display/bomber-f.jpg":"assets/display/bomber-f.jpg.js","assets/display/cat-still-b.jpg":"assets/display/cat-still-b.jpg.js","assets/display/cat-ugv-new-poster.jpg":"assets/display/cat-ugv-new-poster.jpg.js","assets/display/cat-ugv-poster.jpg":"assets/display/cat-ugv-poster.jpg.js","assets/display/crusher-a.jpg":"assets/display/crusher-a.jpg.js","assets/display/crusher-b.jpg":"assets/display/crusher-b.jpg.js","assets/display/crusher-c.jpg":"assets/display/crusher-c.jpg.js","assets/display/crusher-d.jpg":"assets/display/crusher-d.jpg.js","assets/display/gunslinger-a.jpg":"assets/display/gunslinger-a.jpg.js","assets/display/gunslinger-b.jpg":"assets/display/gunslinger-b.jpg.js","assets/display/gunslinger-c.jpg":"assets/display/gunslinger-c.jpg.js","assets/display/gunslinger-d.jpg":"assets/display/gunslinger-d.jpg.js","assets/display/gunslinger-e.jpg":"assets/display/gunslinger-e.jpg.js","assets/display/gunslinger-f.jpg":"assets/display/gunslinger-f.jpg.js","assets/display/gunslinger-snow-poster.jpg":"assets/display/gunslinger-snow-poster.jpg.js","assets/display/honda-desert-front-4k.jpg":"assets/display/honda-desert-front-4k.jpg.js","assets/display/honda-salt-flat-side-4k.jpg":"assets/display/honda-salt-flat-side-4k.jpg.js","assets/display/honda-salt-flat-side.jpg":"assets/display/honda-salt-flat-side.jpg.js","assets/display/honda-shot6-rear-day-4k.jpg":"assets/display/honda-shot6-rear-day-4k.jpg.js","assets/display/honda-shot6-rear-night-4k.jpg":"assets/display/honda-shot6-rear-night-4k.jpg.js","assets/display/honda-transporter-poster.jpg":"assets/display/honda-transporter-poster.jpg.js","assets/display/m577-a.jpg":"assets/display/m577-a.jpg.js","assets/display/m577-b.jpg":"assets/display/m577-b.jpg.js","assets/display/m577-c.jpg":"assets/display/m577-c.jpg.js","assets/display/m577-d.jpg":"assets/display/m577-d.jpg.js","assets/display/m577-e.jpg":"assets/display/m577-e.jpg.js","assets/display/orion.jpg":"assets/display/orion.jpg.js","assets/display/spar-a.jpg":"assets/display/spar-a.jpg.js","assets/display/spar-b.jpg":"assets/display/spar-b.jpg.js","assets/display/spar-c.jpg":"assets/display/spar-c.jpg.js","assets/display/spar-d.jpg":"assets/display/spar-d.jpg.js","assets/display/spar-e.jpg":"assets/display/spar-e.jpg.js","assets/display/spar-f.jpg":"assets/display/spar-f.jpg.js","assets/display/star-2.jpg":"assets/display/star-2.jpg.js","assets/display/star-3.jpg":"assets/display/star-3.jpg.js","assets/display/star-4.jpg":"assets/display/star-4.jpg.js","assets/display/star-5.jpg":"assets/display/star-5.jpg.js","assets/display/star-6.jpg":"assets/display/star-6.jpg.js","assets/display/star-7.jpg":"assets/display/star-7.jpg.js","assets/display/star-8.jpg":"assets/display/star-8.jpg.js","assets/display/star-9.jpg":"assets/display/star-9.jpg.js","assets/display/star-10.jpg":"assets/display/star-10.jpg.js","assets/display/star-b.jpg":"assets/display/star-b.jpg.js","assets/display/star-c.jpg":"assets/display/star-c.jpg.js","assets/display/star-side-new.jpg":"assets/display/star-side-new.jpg.js","assets/display/workflows.jpg":"assets/display/workflows.jpg.js","assets/gunslinger-a.jpg":"assets/gunslinger-a.jpg.js","assets/gunslinger-b.jpg":"assets/gunslinger-b.jpg.js","assets/gunslinger-c.jpg":"assets/gunslinger-c.jpg.js","assets/gunslinger-d.jpg":"assets/gunslinger-d.jpg.js","assets/gunslinger-e.jpg":"assets/gunslinger-e.jpg.js","assets/gunslinger-f.jpg":"assets/gunslinger-f.jpg.js","assets/gunslinger-snow-poster.jpg":"assets/gunslinger-snow-poster.jpg.js","assets/gunslinger-snow.mp4":"assets/gunslinger-snow.mp4.js","assets/honda-desert-front-4k.jpg":"assets/honda-desert-front-4k.jpg.js","assets/honda-desert-front-display.jpg":"assets/honda-desert-front-display.jpg.js","assets/honda-salt-flat-front-4k.jpg":"assets/honda-salt-flat-front-4k.jpg.js","assets/honda-salt-flat-front-display.jpg":"assets/honda-salt-flat-front-display.jpg.js","assets/honda-salt-flat-front.jpg":"assets/honda-salt-flat-front.jpg.js","assets/honda-salt-flat-side-4k.jpg":"assets/honda-salt-flat-side-4k.jpg.js","assets/honda-salt-flat-side.jpg":"assets/honda-salt-flat-side.jpg.js","assets/honda-shot6-rear-day-4k.jpg":"assets/honda-shot6-rear-day-4k.jpg.js","assets/honda-shot6-rear-day-display.jpg":"assets/honda-shot6-rear-day-display.jpg.js","assets/honda-shot6-rear-night-4k.jpg":"assets/honda-shot6-rear-night-4k.jpg.js","assets/honda-transporter-poster.jpg":"assets/honda-transporter-poster.jpg.js","assets/honda-transporter.mp4":"assets/honda-transporter.mp4.js","assets/logos/activision.png":"assets/logos/activision.png.js","assets/logos/boeing.png":"assets/logos/boeing.png.js","assets/logos/digitaldomain.png":"assets/logos/digitaldomain.png.js","assets/logos/ea.png":"assets/logos/ea.png.js","assets/logos/generalmotors.png":"assets/logos/generalmotors.png.js","assets/logos/hasbro.png":"assets/logos/hasbro.png.js","assets/logos/honda.png":"assets/logos/honda.png.js","assets/logos/imagineering.png":"assets/logos/imagineering.png.js","assets/logos/imaginefx.png":"assets/logos/imaginefx.png.js","assets/logos/jeep.png":"assets/logos/jeep.png.js","assets/logos/lexus.png":"assets/logos/lexus.png.js","assets/logos/mcdonalds.png":"assets/logos/mcdonalds.png.js","assets/logos/nissan.png":"assets/logos/nissan.png.js","assets/logos/popmech.png":"assets/logos/popmech.png.js","assets/logos/samsung.png":"assets/logos/samsung.png.js","assets/logos/teague.png":"assets/logos/teague.png.js","assets/logos/virgin.png":"assets/logos/virgin.png.js","assets/m577-a.jpg":"assets/m577-a.jpg.js","assets/m577-b.jpg":"assets/m577-b.jpg.js","assets/m577-c.jpg":"assets/m577-c.jpg.js","assets/m577-d.jpg":"assets/m577-d.jpg.js","assets/m577-e.jpg":"assets/m577-e.jpg.js","assets/mercury.jpg":"assets/mercury.jpg.js","assets/orion.jpg":"assets/orion.jpg.js","assets/spar-a.jpg":"assets/spar-a.jpg.js","assets/spar-b.jpg":"assets/spar-b.jpg.js","assets/spar-c.jpg":"assets/spar-c.jpg.js","assets/spar-d.jpg":"assets/spar-d.jpg.js","assets/spar-e.jpg":"assets/spar-e.jpg.js","assets/spar-f.jpg":"assets/spar-f.jpg.js","assets/star-1.jpg":"assets/star-1.jpg.js","assets/star-2.jpg":"assets/star-2.jpg.js","assets/star-3.jpg":"assets/star-3.jpg.js","assets/star-4.jpg":"assets/star-4.jpg.js","assets/star-5.jpg":"assets/star-5.jpg.js","assets/star-6.jpg":"assets/star-6.jpg.js","assets/star-7.jpg":"assets/star-7.jpg.js","assets/star-8.jpg":"assets/star-8.jpg.js","assets/star-9.jpg":"assets/star-9.jpg.js","assets/star-10.jpg":"assets/star-10.jpg.js","assets/star-a.jpg":"assets/star-a.jpg.js","assets/star-b.jpg":"assets/star-b.jpg.js","assets/star-c.jpg":"assets/star-c.jpg.js","assets/star-side-new.jpg":"assets/star-side-new.jpg.js","assets/workflows.jpg":"assets/workflows.jpg.js","assets/workflows-bike.mp4":"assets/workflows-bike.mp4.js","assets/workflows-bike-poster.jpg":"assets/workflows-bike-poster.jpg.js","assets/display/workflows-bike-poster.jpg":"assets/display/workflows-bike-poster.jpg.js","assets/interceptor-studio.mp4":"assets/interceptor-studio.mp4.js","assets/interceptor-studio-poster.jpg":"assets/interceptor-studio-poster.jpg.js","assets/display/interceptor-studio-poster.jpg":"assets/display/interceptor-studio-poster.jpg.js","assets/kachunk-timelapse.mp4":"assets/kachunk-timelapse.mp4.js","assets/kachunk-timelapse-poster.jpg":"assets/kachunk-timelapse-poster.jpg.js","assets/display/kachunk-timelapse-poster.jpg":"assets/display/kachunk-timelapse-poster.jpg.js","assets/kachunk-stage-sketch.jpg":"assets/kachunk-stage-sketch.jpg.js","assets/display/kachunk-stage-sketch.jpg":"assets/display/kachunk-stage-sketch.jpg.js","assets/kachunk-stage-paint.jpg":"assets/kachunk-stage-paint.jpg.js","assets/display/kachunk-stage-paint.jpg":"assets/display/kachunk-stage-paint.jpg.js","assets/blundr-bus-timelapse.mp4":"assets/blundr-bus-timelapse.mp4.js","assets/blundr-bus-poster.jpg":"assets/blundr-bus-poster.jpg.js","assets/display/blundr-bus-poster.jpg":"assets/display/blundr-bus-poster.jpg.js","assets/hubless-bike-timelapse.mp4":"assets/hubless-bike-timelapse.mp4.js","assets/hubless-bike-poster.jpg":"assets/hubless-bike-poster.jpg.js","assets/display/hubless-bike-poster.jpg":"assets/display/hubless-bike-poster.jpg.js","assets/globe-sketch.jpg":"assets/globe-sketch.jpg.js","assets/display/globe-sketch.jpg":"assets/display/globe-sketch.jpg.js","assets/shield-gold.png":"assets/shield-gold.png.js"} };
+window.KC = { reg:{}, pending:{}, blobCache:{}, FILES:{"assets/bomber-a.jpg":"assets/bomber-a.jpg.js","assets/bomber-b.jpg":"assets/bomber-b.jpg.js","assets/bomber-c.jpg":"assets/bomber-c.jpg.js","assets/bomber-d.jpg":"assets/bomber-d.jpg.js","assets/bomber-e.jpg":"assets/bomber-e.jpg.js","assets/bomber-f.jpg":"assets/bomber-f.jpg.js","assets/cat-still-b.jpg":"assets/cat-still-b.jpg.js","assets/cat-ugv-new-poster.jpg":"assets/cat-ugv-new-poster.jpg.js","assets/cat-ugv-poster.jpg":"assets/cat-ugv-poster.jpg.js","assets/cat-ugv.mp4":"assets/cat-ugv.mp4.js","assets/crusher-a.jpg":"assets/crusher-a.jpg.js","assets/crusher-b.jpg":"assets/crusher-b.jpg.js","assets/crusher-c.jpg":"assets/crusher-c.jpg.js","assets/crusher-d.jpg":"assets/crusher-d.jpg.js","assets/demon.jpg":"assets/demon.jpg.js","assets/display/bomber-a.jpg":"assets/display/bomber-a.jpg.js","assets/display/bomber-b.jpg":"assets/display/bomber-b.jpg.js","assets/display/bomber-c.jpg":"assets/display/bomber-c.jpg.js","assets/display/bomber-d.jpg":"assets/display/bomber-d.jpg.js","assets/display/bomber-e.jpg":"assets/display/bomber-e.jpg.js","assets/display/bomber-f.jpg":"assets/display/bomber-f.jpg.js","assets/display/cat-still-b.jpg":"assets/display/cat-still-b.jpg.js","assets/display/cat-ugv-new-poster.jpg":"assets/display/cat-ugv-new-poster.jpg.js","assets/display/cat-ugv-poster.jpg":"assets/display/cat-ugv-poster.jpg.js","assets/display/crusher-a.jpg":"assets/display/crusher-a.jpg.js","assets/display/crusher-b.jpg":"assets/display/crusher-b.jpg.js","assets/display/crusher-c.jpg":"assets/display/crusher-c.jpg.js","assets/display/crusher-d.jpg":"assets/display/crusher-d.jpg.js","assets/display/gunslinger-a.jpg":"assets/display/gunslinger-a.jpg.js","assets/display/gunslinger-b.jpg":"assets/display/gunslinger-b.jpg.js","assets/display/gunslinger-c.jpg":"assets/display/gunslinger-c.jpg.js","assets/display/gunslinger-d.jpg":"assets/display/gunslinger-d.jpg.js","assets/display/gunslinger-e.jpg":"assets/display/gunslinger-e.jpg.js","assets/display/gunslinger-f.jpg":"assets/display/gunslinger-f.jpg.js","assets/display/gunslinger-snow-poster.jpg":"assets/display/gunslinger-snow-poster.jpg.js","assets/display/honda-desert-front-4k.jpg":"assets/display/honda-desert-front-4k.jpg.js","assets/display/honda-salt-flat-side-4k.jpg":"assets/display/honda-salt-flat-side-4k.jpg.js","assets/display/honda-salt-flat-side.jpg":"assets/display/honda-salt-flat-side.jpg.js","assets/display/honda-shot6-rear-day-4k.jpg":"assets/display/honda-shot6-rear-day-4k.jpg.js","assets/display/honda-shot6-rear-night-4k.jpg":"assets/display/honda-shot6-rear-night-4k.jpg.js","assets/display/honda-transporter-poster.jpg":"assets/display/honda-transporter-poster.jpg.js","assets/display/m577-a.jpg":"assets/display/m577-a.jpg.js","assets/display/m577-b.jpg":"assets/display/m577-b.jpg.js","assets/display/m577-c.jpg":"assets/display/m577-c.jpg.js","assets/display/m577-d.jpg":"assets/display/m577-d.jpg.js","assets/display/m577-e.jpg":"assets/display/m577-e.jpg.js","assets/display/orion.jpg":"assets/display/orion.jpg.js","assets/display/spar-a.jpg":"assets/display/spar-a.jpg.js","assets/display/spar-b.jpg":"assets/display/spar-b.jpg.js","assets/display/spar-c.jpg":"assets/display/spar-c.jpg.js","assets/display/spar-d.jpg":"assets/display/spar-d.jpg.js","assets/display/spar-e.jpg":"assets/display/spar-e.jpg.js","assets/display/spar-f.jpg":"assets/display/spar-f.jpg.js","assets/display/star-2.jpg":"assets/display/star-2.jpg.js","assets/display/star-3.jpg":"assets/display/star-3.jpg.js","assets/display/star-4.jpg":"assets/display/star-4.jpg.js","assets/display/star-5.jpg":"assets/display/star-5.jpg.js","assets/display/star-6.jpg":"assets/display/star-6.jpg.js","assets/display/star-7.jpg":"assets/display/star-7.jpg.js","assets/display/star-8.jpg":"assets/display/star-8.jpg.js","assets/display/star-9.jpg":"assets/display/star-9.jpg.js","assets/display/star-10.jpg":"assets/display/star-10.jpg.js","assets/display/star-b.jpg":"assets/display/star-b.jpg.js","assets/display/star-c.jpg":"assets/display/star-c.jpg.js","assets/display/star-side-new.jpg":"assets/display/star-side-new.jpg.js","assets/display/workflows.jpg":"assets/display/workflows.jpg.js","assets/gunslinger-a.jpg":"assets/gunslinger-a.jpg.js","assets/gunslinger-b.jpg":"assets/gunslinger-b.jpg.js","assets/gunslinger-c.jpg":"assets/gunslinger-c.jpg.js","assets/gunslinger-d.jpg":"assets/gunslinger-d.jpg.js","assets/gunslinger-e.jpg":"assets/gunslinger-e.jpg.js","assets/gunslinger-f.jpg":"assets/gunslinger-f.jpg.js","assets/gunslinger-snow-poster.jpg":"assets/gunslinger-snow-poster.jpg.js","assets/gunslinger-snow.mp4":"assets/gunslinger-snow.mp4.js","assets/honda-desert-front-4k.jpg":"assets/honda-desert-front-4k.jpg.js","assets/honda-desert-front-display.jpg":"assets/honda-desert-front-display.jpg.js","assets/honda-salt-flat-front-4k.jpg":"assets/honda-salt-flat-front-4k.jpg.js","assets/honda-salt-flat-front-display.jpg":"assets/honda-salt-flat-front-display.jpg.js","assets/honda-salt-flat-front.jpg":"assets/honda-salt-flat-front.jpg.js","assets/honda-salt-flat-side-4k.jpg":"assets/honda-salt-flat-side-4k.jpg.js","assets/honda-salt-flat-side.jpg":"assets/honda-salt-flat-side.jpg.js","assets/honda-shot6-rear-day-4k.jpg":"assets/honda-shot6-rear-day-4k.jpg.js","assets/honda-shot6-rear-day-display.jpg":"assets/honda-shot6-rear-day-display.jpg.js","assets/honda-shot6-rear-night-4k.jpg":"assets/honda-shot6-rear-night-4k.jpg.js","assets/honda-transporter-poster.jpg":"assets/honda-transporter-poster.jpg.js","assets/honda-transporter.mp4":"assets/honda-transporter.mp4.js","assets/logos/activision.png":"assets/logos/activision.png.js","assets/logos/boeing.png":"assets/logos/boeing.png.js","assets/logos/digitaldomain.png":"assets/logos/digitaldomain.png.js","assets/logos/ea.png":"assets/logos/ea.png.js","assets/logos/generalmotors.png":"assets/logos/generalmotors.png.js","assets/logos/hasbro.png":"assets/logos/hasbro.png.js","assets/logos/honda.png":"assets/logos/honda.png.js","assets/logos/imagineering.png":"assets/logos/imagineering.png.js","assets/logos/imaginefx.png":"assets/logos/imaginefx.png.js","assets/logos/jeep.png":"assets/logos/jeep.png.js","assets/logos/lexus.png":"assets/logos/lexus.png.js","assets/logos/mcdonalds.png":"assets/logos/mcdonalds.png.js","assets/logos/nissan.png":"assets/logos/nissan.png.js","assets/logos/popmech.png":"assets/logos/popmech.png.js","assets/logos/samsung.png":"assets/logos/samsung.png.js","assets/logos/teague.png":"assets/logos/teague.png.js","assets/logos/virgin.png":"assets/logos/virgin.png.js","assets/m577-a.jpg":"assets/m577-a.jpg.js","assets/m577-b.jpg":"assets/m577-b.jpg.js","assets/m577-c.jpg":"assets/m577-c.jpg.js","assets/m577-d.jpg":"assets/m577-d.jpg.js","assets/m577-e.jpg":"assets/m577-e.jpg.js","assets/mercury.jpg":"assets/mercury.jpg.js","assets/orion.jpg":"assets/orion.jpg.js","assets/spar-a.jpg":"assets/spar-a.jpg.js","assets/spar-b.jpg":"assets/spar-b.jpg.js","assets/spar-c.jpg":"assets/spar-c.jpg.js","assets/spar-d.jpg":"assets/spar-d.jpg.js","assets/spar-e.jpg":"assets/spar-e.jpg.js","assets/spar-f.jpg":"assets/spar-f.jpg.js","assets/star-1.jpg":"assets/star-1.jpg.js","assets/star-2.jpg":"assets/star-2.jpg.js","assets/star-3.jpg":"assets/star-3.jpg.js","assets/star-4.jpg":"assets/star-4.jpg.js","assets/star-5.jpg":"assets/star-5.jpg.js","assets/star-6.jpg":"assets/star-6.jpg.js","assets/star-7.jpg":"assets/star-7.jpg.js","assets/star-8.jpg":"assets/star-8.jpg.js","assets/star-9.jpg":"assets/star-9.jpg.js","assets/star-10.jpg":"assets/star-10.jpg.js","assets/star-a.jpg":"assets/star-a.jpg.js","assets/star-b.jpg":"assets/star-b.jpg.js","assets/star-c.jpg":"assets/star-c.jpg.js","assets/star-side-new.jpg":"assets/star-side-new.jpg.js","assets/workflows.jpg":"assets/workflows.jpg.js","assets/workflows-bike.mp4":"assets/workflows-bike.mp4.js","assets/workflows-bike-poster.jpg":"assets/workflows-bike-poster.jpg.js","assets/display/workflows-bike-poster.jpg":"assets/display/workflows-bike-poster.jpg.js","assets/interceptor-studio.mp4":"assets/interceptor-studio.mp4.js","assets/interceptor-studio-poster.jpg":"assets/interceptor-studio-poster.jpg.js","assets/display/interceptor-studio-poster.jpg":"assets/display/interceptor-studio-poster.jpg.js","assets/kachunk-timelapse.mp4":"assets/kachunk-timelapse.mp4.js","assets/kachunk-timelapse-poster.jpg":"assets/kachunk-timelapse-poster.jpg.js","assets/display/kachunk-timelapse-poster.jpg":"assets/display/kachunk-timelapse-poster.jpg.js","assets/kachunk-stage-sketch.jpg":"assets/kachunk-stage-sketch.jpg.js","assets/display/kachunk-stage-sketch.jpg":"assets/display/kachunk-stage-sketch.jpg.js","assets/kachunk-stage-paint.jpg":"assets/kachunk-stage-paint.jpg.js","assets/display/kachunk-stage-paint.jpg":"assets/display/kachunk-stage-paint.jpg.js","assets/blundr-bus-timelapse.mp4":"assets/blundr-bus-timelapse.mp4.js","assets/blundr-bus-poster.jpg":"assets/blundr-bus-poster.jpg.js","assets/display/blundr-bus-poster.jpg":"assets/display/blundr-bus-poster.jpg.js","assets/hubless-bike-timelapse.mp4":"assets/hubless-bike-timelapse.mp4.js","assets/hubless-bike-poster.jpg":"assets/hubless-bike-poster.jpg.js","assets/display/hubless-bike-poster.jpg":"assets/display/hubless-bike-poster.jpg.js","assets/globe-sketch.jpg":"assets/globe-sketch.jpg.js","assets/display/globe-sketch.jpg":"assets/display/globe-sketch.jpg.js","assets/shield-gold.png":"assets/shield-gold.png.js","assets/m577-apc.mp4":"assets/m577-apc.mp4.js","assets/m577-apc-poster.jpg":"assets/m577-apc-poster.jpg.js","assets/display/m577-apc-poster.jpg":"assets/display/m577-apc-poster.jpg.js"} };
 function kcLoad(path){
   if(!path) return Promise.resolve(null);
   if(window.KC.reg[path]) return Promise.resolve(window.KC.reg[path]);
@@ -2068,8 +2068,25 @@ function kcAttach(v, path){
         <a href="https://kevincu.artstation.com/projects/a0A4d9" target="_blank" rel="noopener">View on ArtStation <span aria-hidden="true">→</span></a>
       </div>
       <p class="line"><strong>Screen-accurate proportions, translated to play</strong> — an interactive battle set with a full interior troop bay and a removable sentry and weapons package.</p>
+      <!-- The turntable orbit of the finished APC is the big main
+           image on the left — muted loop inline, exactly like SPAR,
+           Honda and Gunslinger — and the two spec stills stay stacked
+           beside it. The battle-set still (m577-a) is NOT a grid tile
+           anymore: like the lightbox-only stills in the Honda and
+           Crusher sets, it lives in the M577 lightbox set only,
+           reached by Previous / Next from any displayed tile. Click
+           the clip to open the M577 lightbox on the video slide,
+           where the same clip plays with sound and the play bar.
+           View-only. -->
       <div class="gal">
-        <div class="main"><img data-kc="assets/display/m577-a.jpg" alt="M577 Armored Personnel Carrier battle set — main view" loading="lazy"></div>
+        <div class="main is-video" id="apcClipFigure" data-poster="assets/display/m577-apc-poster.jpg">
+          <div class="video-wrap" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open M577 APC turntable video in a lightbox">
+            <video id="apcClip" data-kc="assets/m577-apc.mp4" muted loop playsinline preload="metadata" data-kcposter="assets/display/m577-apc-poster.jpg" aria-label="M577 Armored Personnel Carrier toy turning on a turntable — full orbit of the finished APC with its weapons laid out beside it">
+            </video>
+          </div>
+          <!-- No player controls in the gallery — the clip just
+               plays clean. Controls live in the lightbox. -->
+        </div>
         <div class="side">
           <figure><img data-kc="assets/display/m577-b.jpg" alt="M577 Battle Set — APC dimensions spec" loading="lazy"></figure>
           <figure><img data-kc="assets/display/m577-c.jpg" alt="M577 Battle Set — sentry gun and weapons package" loading="lazy"></figure>
@@ -2672,7 +2689,12 @@ function kcAttach(v, path){
     {src:'assets/gunslinger-e.jpg', proj:'Gunslinger', view:'Arctic — snow camo', alt:'Gunslinger toy vehicle for The Corps! by Lanard — arctic snow version, white and blue camouflage with a purple chassis, in the snow'},
     {src:'assets/gunslinger-f.jpg', proj:'Gunslinger', view:'Desert — black / yellow', alt:'Gunslinger toy vehicle for The Corps! by Lanard — desert version, black with yellow trim and yellow wheels, in the desert'},
     {src:'assets/gunslinger-snow.mp4', type:'video', poster:'assets/gunslinger-snow-poster.jpg', proj:'Gunslinger', view:'Snow run — video', alt:'Gunslinger snow run video'},
-    /* M577 — 5 */
+    /* M577 — 6: the turntable orbit video first (the gallery's big
+       main image), then the five stills. The battle-set still
+       (m577-a) is lightbox-only now — the grid shows the clip plus
+       the two spec stills beside it — reached by Previous / Next
+       from any displayed tile, same pattern as Honda / Crusher. */
+    {src:'assets/m577-apc.mp4', type:'video', poster:'assets/m577-apc-poster.jpg', proj:'M577 APC', view:'Turntable orbit — video', alt:'M577 APC toy turning on a turntable — full orbit of the finished carrier'},
     {src:'assets/m577-a.jpg', proj:'M577 APC', view:'Battle set', alt:'M577 APC Xenomorph Attack battle set on cutting mat'},
     {src:'assets/m577-b.jpg', proj:'M577 APC', view:'Dimensions spec', alt:'M577 APC dimensions spec sheet'},
     {src:'assets/m577-c.jpg', proj:'M577 APC', view:'Sentry gun + weapons package', alt:'UA 571-C sentry gun and infantry weapons package'},
@@ -3401,6 +3423,7 @@ function kcAttach(v, path){
   var hondaClip = document.getElementById('hondaClip');
   var catClipV = document.getElementById('catClip');
   var gunClipV = document.getElementById('gunClip');
+  var apcClipV = document.getElementById('apcClip');
   var workClipV = document.getElementById('workClip');
   var timelapseClipV = document.getElementById('timelapseClip');
   var blundrClipV = document.getElementById('blundrClip');
@@ -3408,6 +3431,7 @@ function kcAttach(v, path){
   var catInView = false;
   var hondaInView = false;
   var gunInView = false;
+  var apcInView = false;
   var workInView = false;
   var timelapseInView = false;
   var blundrInView = false;
@@ -3419,6 +3443,7 @@ function kcAttach(v, path){
   var timelapseUserPaused = false;  /* gallery has no play bar — set only if the watchdog parks the clip */
   var blundrUserPaused = false;  /* gallery has no play bar — set only if the watchdog parks the clip */
   var bikeUserPaused = false;  /* gallery has no play bar — set only if the watchdog parks the clip */
+  var apcUserPaused = false;   /* gallery has no play bar — set only if the watchdog parks the clip */
   function clipPlay(v){
     if(!v) return;
     var kcPath = v.getAttribute('data-kc');
@@ -3431,6 +3456,7 @@ function kcAttach(v, path){
   if(catClipV) catClipV.muted = true;
   if(hondaClip) hondaClip.muted = true;
   if(gunClipV) gunClipV.muted = true;
+  if(apcClipV) apcClipV.muted = true;
   if(workClipV) workClipV.muted = true;
   if(timelapseClipV) timelapseClipV.muted = true;
   if(blundrClipV) blundrClipV.muted = true;
@@ -3573,6 +3599,7 @@ function kcAttach(v, path){
   if(catClipV) loopGuard(catClipV, function(){ return catInView && !catUserPaused; });
   if(hondaClip) loopGuard(hondaClip, function(){ return hondaInView && !hondaUserPaused; });
   if(gunClipV) loopGuard(gunClipV, function(){ return gunInView && !gunUserPaused; });
+  if(apcClipV) loopGuard(apcClipV, function(){ return apcInView && !apcUserPaused; });
   if(workClipV) loopGuard(workClipV, function(){ return workInView && !workUserPaused; });
   if(timelapseClipV) loopGuard(timelapseClipV, function(){ return timelapseInView && !timelapseUserPaused; });
   if(blundrClipV) loopGuard(blundrClipV, function(){ return blundrInView && !blundrUserPaused; });
@@ -3592,7 +3619,7 @@ function kcAttach(v, path){
      other (or the hero) for bandwidth and the decoder. */
 
   if(reduced){
-    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){
+    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV, apcClipV].forEach(function(v){
       if(!v) return;
       v.pause();
     });
@@ -3621,13 +3648,14 @@ function kcAttach(v, path){
         loadIO.unobserve(v);
       });
     }, {rootMargin: '600px 0px 600px 0px'});
-    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){ if(v) loadIO.observe(v); });
+    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV, apcClipV].forEach(function(v){ if(v) loadIO.observe(v); });
     var clipIO = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         clipRatios.set(en.target, en.isIntersecting ? en.intersectionRatio : 0);
         if(en.target === catClipV) catInView = en.isIntersecting;
         if(en.target === hondaClip) hondaInView = en.isIntersecting;
         if(en.target === gunClipV) gunInView = en.isIntersecting;
+        if(en.target === apcClipV) apcInView = en.isIntersecting;
         if(en.target === workClipV) workInView = en.isIntersecting;
         if(en.target === timelapseClipV) timelapseInView = en.isIntersecting;
         if(en.target === blundrClipV) blundrInView = en.isIntersecting;
@@ -3638,12 +3666,13 @@ function kcAttach(v, path){
     if(catClipV) clipIO.observe(catClipV);
     if(hondaClip) clipIO.observe(hondaClip);
     if(gunClipV) clipIO.observe(gunClipV);
+    if(apcClipV) clipIO.observe(apcClipV);
     if(workClipV) clipIO.observe(workClipV);
     if(timelapseClipV) clipIO.observe(timelapseClipV);
     if(blundrClipV) clipIO.observe(blundrClipV);
     if(bikeClipV) clipIO.observe(bikeClipV);
   } else {
-    clipPlay(catClipV); clipPlay(hondaClip); clipPlay(gunClipV); clipPlay(workClipV); clipPlay(timelapseClipV); clipPlay(blundrClipV); clipPlay(bikeClipV);
+    clipPlay(catClipV); clipPlay(hondaClip); clipPlay(gunClipV); clipPlay(workClipV); clipPlay(timelapseClipV); clipPlay(blundrClipV); clipPlay(bikeClipV); clipPlay(apcClipV);
   }
 
   /* ---------- One clip at a time — the smoothness rule ----------
@@ -3664,6 +3693,7 @@ function kcAttach(v, path){
   function userPausedFor(v){
     if(v === catClipV) return catUserPaused;
     if(v === gunClipV) return gunUserPaused;
+    if(v === apcClipV) return apcUserPaused;
     if(v === workClipV) return workUserPaused;
     if(v === timelapseClipV) return timelapseUserPaused;
     if(v === blundrClipV) return blundrUserPaused;
@@ -3672,7 +3702,7 @@ function kcAttach(v, path){
   }
   function evaluateClips(){
     if(reduced) return;
-    var cand = [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].filter(Boolean);
+    var cand = [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV, apcClipV].filter(Boolean);
     var winner = null, best = 0;
     cand.forEach(function(v){
       var r = clipRatios.get(v) || 0;
@@ -3694,7 +3724,7 @@ function kcAttach(v, path){
     });
   }
   function pauseAllGalleryClips(){
-    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v){ if(v) v.pause(); });
+    [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV, apcClipV].forEach(function(v){ if(v) v.pause(); });
   }
   function resumeGalleryClips(){ evaluateClips(); }
   /* Hold / release the STAR hero slideshow without touching Kevin's
@@ -3765,6 +3795,7 @@ function kcAttach(v, path){
       if(v === catClipV) catUserPaused = true;
       else if(v === hondaClip) hondaUserPaused = true;
       else if(v === gunClipV) gunUserPaused = true;
+      else if(v === apcClipV) apcUserPaused = true;
       else if(v === workClipV) workUserPaused = true;
       else if(v === timelapseClipV) timelapseUserPaused = true;
       else if(v === blundrClipV) blundrUserPaused = true;
@@ -3775,6 +3806,7 @@ function kcAttach(v, path){
       {v: catClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return catInView && !catUserPaused && activeClip === catClipV; }},
       {v: hondaClip, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return hondaInView && !hondaUserPaused && activeClip === hondaClip; }},
       {v: gunClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return gunInView && !gunUserPaused && activeClip === gunClipV; }},
+      {v: apcClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return apcInView && !apcUserPaused && activeClip === apcClipV; }},
       {v: workClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return workInView && !workUserPaused && activeClip === workClipV; }},
       {v: timelapseClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return timelapseInView && !timelapseUserPaused && activeClip === timelapseClipV; }},
       {v: blundrClipV, lastT: -1, stalls: 0, restarts: 0, ok: function(){ return blundrInView && !blundrUserPaused && activeClip === blundrClipV; }},
@@ -4566,6 +4598,29 @@ function kcAttach(v, path){
       }
     });
   }
+  /* M577 APC turntable — the gallery's big main slot, wired exactly
+     like the Gunslinger clip: a tap opens the generic lightbox on
+     the video slide (the first slide of the M577 set), where it
+     autoplays with sound and the play bar, and Previous / Next step
+     through the five stills. The generic .gal wiring skips this
+     tile — it only wires figures holding an <img> — so it gets its
+     own handler here. */
+  var apcFigure = document.getElementById('apcClipFigure');
+  if(apcFigure){
+    apcFigure.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('.clip-bar')) return;
+      var idx = srcToIndex['assets/m577-apc.mp4'];
+      if(typeof idx === 'number') lbOpen(idx, 'assets/m577-apc-poster.jpg', apcFigure);
+    });
+    apcFigure.addEventListener('keydown', function(e){
+      if(e.target.closest && e.target.closest('.clip-bar')) return;
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        var idx = srcToIndex['assets/m577-apc.mp4'];
+        if(typeof idx === 'number') lbOpen(idx, 'assets/m577-apc-poster.jpg', apcFigure);
+      }
+    });
+  }
   /* Process / Sketches / Misc. gallery animations — clicking a
      time-lapse tile opens the generic lightbox directly on that
      tile's own video slide, exactly like the other gallery animations:
@@ -4845,7 +4900,7 @@ function kcAttach(v, path){
     predictSettle = setTimeout(function(){
       if(predicted) return;
       predicted = true;
-      [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV].forEach(function(v, i){
+      [catClipV, hondaClip, gunClipV, workClipV, timelapseClipV, blundrClipV, bikeClipV, apcClipV].forEach(function(v, i){
         setTimeout(function(){
           if(!v || anyLightboxOpen()) return;
           if(v.preload !== 'auto'){ v.preload = 'auto'; kcAttach(v, v.getAttribute('data-kc')); try{ v.load(); }catch(err){} }
